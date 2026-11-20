@@ -1,0 +1,294 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc359f252962477b7595c749576ab83bc720d0ee.001.2",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc359f252962477b7595c749576ab83bc720d0ee.001.2",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.fc359f252962477b7595c749576ab83bc720d0ee.001.2",
+                "areaDesc": "Kenedy Island; Willacy Island; Cameron Island",
+                "geocode": {
+                    "SAME": [
+                        "048261",
+                        "048489",
+                        "048061"
+                    ],
+                    "UGC": [
+                        "TXZ451",
+                        "TXZ454",
+                        "TXZ455"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/TXZ451",
+                    "https://api.weather.gov/zones/forecast/TXZ454",
+                    "https://api.weather.gov/zones/forecast/TXZ455"
+                ],
+                "references": [],
+                "sent": "2026-11-19T18:02:00-06:00",
+                "effective": "2026-11-19T18:02:00-06:00",
+                "onset": "2026-11-19T18:02:00-06:00",
+                "expires": "2026-11-20T02:15:00-06:00",
+                "ends": "2026-11-20T18:00:00-06:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Coastal Flood Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Brownsville TX",
+                "headline": "Coastal Flood Advisory issued November 19 at 6:02PM CST until November 20 at 6:00PM CST by NWS Brownsville TX",
+                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding.\nFor the High Rip Current Risk, dangerous rip currents.\n\n* WHERE...Kenedy Island, Willacy Island and Cameron Island\nCounties.\n\n* WHEN...For the Coastal Flood Advisory, until 6 PM CST Friday.\nFor the High Rip Current Risk, through Friday afternoon.\n\n* IMPACTS...Nuisance flooding is expected, with water reaching or\npushing into the dunes on South Padre Island. Vehicles, except\nthose with four wheel drive and high wheel bases, will be unable\nto be driven on the beach. This includes locations north of\nPublic Beach Access #3. Minor to moderate beach erosion is\nexpected. Rip currents can sweep even the best swimmers away\nfrom shore into deeper water.",
+                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nSwim near a lifeguard. If caught in a rip current, relax and\nfloat. Don't swim against the current. If able, swim in a\ndirection following the shoreline. If unable to escape, face the\nshore and call or wave for help.",
+                "response": "Monitor",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWBRO"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS44 KBRO 200002"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 6 PM CST FRIDAY... ...HIGH RIP CURRENT RISK REMAINS IN EFFECT THROUGH FRIDAY AFTERNOON... ...HIGH SURF ADVISORY HAS EXPIRED"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KBRO.CF.Y.0005.000000T0000Z-261121T0000Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-20T18:00:00-06:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.69a4e9c5b0d41e50fb32b3bc3ea2fb1805cdc202.001.1,2026-11-19T03:43:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4aa547177515b19bd90358b0b32ca446e27dbb44.001.1,2026-11-19T13:21:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.49d63b8cf936b81f50f4558d637350ae0e5c9059.001.2,2026-11-19T02:31:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c7ec514d41627ccb2d8314b61af50942c81d6403.001.1,2026-11-18T13:16:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.76de0ad84e7ccb813b56237a562922b2c94edd84.001.3,2026-11-18T02:01:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f1377140adab8a3fb992642463cfaadde772dac2.001.1,2026-11-17T13:44:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.8f5e589bec162a88836e7d23370627b92e27eb0a.001.1,2026-11-17T02:53:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7a8f0eb4633d0cc69b1faeae78fd6657b475ff93.001.1,2026-11-16T13:28:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9e8c1e7b5e90f5be0dfe6d56ae63d33df69e47eb.001.1,2026-11-16T02:34:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cd7d9dd8c2e060d4075a298f8596605738437178.001.1,2026-11-15T22:48:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3bedeb93d250cb048c128aed0ffba5eacebe1361.001.1,2026-11-15T02:27:00-06:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "CFY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc359f252962477b7595c749576ab83bc720d0ee.001.3",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc359f252962477b7595c749576ab83bc720d0ee.001.3",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.fc359f252962477b7595c749576ab83bc720d0ee.001.3",
+                "areaDesc": "Kenedy Island; Willacy Island; Cameron Island",
+                "geocode": {
+                    "SAME": [
+                        "048261",
+                        "048489",
+                        "048061"
+                    ],
+                    "UGC": [
+                        "TXZ451",
+                        "TXZ454",
+                        "TXZ455"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/TXZ451",
+                    "https://api.weather.gov/zones/forecast/TXZ454",
+                    "https://api.weather.gov/zones/forecast/TXZ455"
+                ],
+                "references": [],
+                "sent": "2026-11-19T18:02:00-06:00",
+                "effective": "2026-11-19T18:02:00-06:00",
+                "onset": "2026-11-19T18:02:00-06:00",
+                "expires": "2026-11-20T02:15:00-06:00",
+                "ends": "2026-11-20T18:00:00-06:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Rip Current Statement",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Brownsville TX",
+                "headline": "Rip Current Statement issued November 19 at 6:02PM CST until November 20 at 6:00PM CST by NWS Brownsville TX",
+                "description": "* WHAT...For the Coastal Flood Advisory, minor coastal flooding.\nFor the High Rip Current Risk, dangerous rip currents.\n\n* WHERE...Kenedy Island, Willacy Island and Cameron Island\nCounties.\n\n* WHEN...For the Coastal Flood Advisory, until 6 PM CST Friday.\nFor the High Rip Current Risk, through Friday afternoon.\n\n* IMPACTS...Nuisance flooding is expected, with water reaching or\npushing into the dunes on South Padre Island. Vehicles, except\nthose with four wheel drive and high wheel bases, will be unable\nto be driven on the beach. This includes locations north of\nPublic Beach Access #3. Minor to moderate beach erosion is\nexpected. Rip currents can sweep even the best swimmers away\nfrom shore into deeper water.",
+                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nSwim near a lifeguard. If caught in a rip current, relax and\nfloat. Don't swim against the current. If able, swim in a\ndirection following the shoreline. If unable to escape, face the\nshore and call or wave for help.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWBRO"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS44 KBRO 200002"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL 6 PM CST FRIDAY... ...HIGH RIP CURRENT RISK REMAINS IN EFFECT THROUGH FRIDAY AFTERNOON... ...HIGH SURF ADVISORY HAS EXPIRED"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KBRO.RP.S.0025.000000T0000Z-261121T0000Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-20T18:00:00-06:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.69a4e9c5b0d41e50fb32b3bc3ea2fb1805cdc202.001.3,2026-11-19T03:43:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4aa547177515b19bd90358b0b32ca446e27dbb44.001.3,2026-11-19T13:21:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.49d63b8cf936b81f50f4558d637350ae0e5c9059.001.1,2026-11-19T02:31:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c7ec514d41627ccb2d8314b61af50942c81d6403.001.3,2026-11-18T13:16:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.76de0ad84e7ccb813b56237a562922b2c94edd84.001.2,2026-11-18T02:01:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.f1377140adab8a3fb992642463cfaadde772dac2.001.3,2026-11-17T13:44:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.8f5e589bec162a88836e7d23370627b92e27eb0a.001.3,2026-11-17T02:53:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7a8f0eb4633d0cc69b1faeae78fd6657b475ff93.001.3,2026-11-16T13:28:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9e8c1e7b5e90f5be0dfe6d56ae63d33df69e47eb.001.3,2026-11-16T02:34:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.cd7d9dd8c2e060d4075a298f8596605738437178.001.3,2026-11-15T22:48:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3bedeb93d250cb048c128aed0ffba5eacebe1361.001.3,2026-11-15T02:27:00-06:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "RPS"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc33664855f6d5778774e8c7c73e76abd7be80fc.001.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc33664855f6d5778774e8c7c73e76abd7be80fc.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.fc33664855f6d5778774e8c7c73e76abd7be80fc.001.1",
+                "areaDesc": "Coastal Aransas; Coastal Kleberg; Coastal Nueces; Coastal San Patricio; Aransas Islands; Coastal Refugio; Coastal Calhoun; Kleberg Islands; Nueces Islands; Calhoun Islands",
+                "geocode": {
+                    "SAME": [
+                        "048007",
+                        "048273",
+                        "048355",
+                        "048409",
+                        "048391",
+                        "048057"
+                    ],
+                    "UGC": [
+                        "TXZ245",
+                        "TXZ342",
+                        "TXZ343",
+                        "TXZ344",
+                        "TXZ345",
+                        "TXZ346",
+                        "TXZ347",
+                        "TXZ442",
+                        "TXZ443",
+                        "TXZ447"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/TXZ245",
+                    "https://api.weather.gov/zones/forecast/TXZ342",
+                    "https://api.weather.gov/zones/forecast/TXZ343",
+                    "https://api.weather.gov/zones/forecast/TXZ344",
+                    "https://api.weather.gov/zones/forecast/TXZ345",
+                    "https://api.weather.gov/zones/forecast/TXZ346",
+                    "https://api.weather.gov/zones/forecast/TXZ347",
+                    "https://api.weather.gov/zones/forecast/TXZ442",
+                    "https://api.weather.gov/zones/forecast/TXZ443",
+                    "https://api.weather.gov/zones/forecast/TXZ447"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.25aa35a405b7864d1a1c91bae6e01aa7f1a3bc40.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.25aa35a405b7864d1a1c91bae6e01aa7f1a3bc40.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-18T22:50:00-06:00"
+                    }
+                ],
+                "sent": "2026-11-19T12:37:00-06:00",
+                "effective": "2026-11-19T12:37:00-06:00",
+                "onset": "2026-11-19T12:37:00-06:00",
+                "expires": "2026-11-21T00:00:00-06:00",
+                "ends": "2026-11-21T00:00:00-06:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Coastal Flood Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Corpus Christi TX",
+                "headline": "Coastal Flood Advisory issued November 19 at 12:37PM CST until November 21 at 12:00AM CST by NWS Corpus Christi TX",
+                "description": "* WHAT...Minor coastal flooding.\n\n* WHERE...Coastal Aransas, Coastal Kleberg, Coastal Nueces,\nCoastal San Patricio, Aransas Islands, Coastal Refugio,\nCoastal Calhoun, Kleberg Islands, Nueces Islands and Calhoun\nIslands Counties.\n\n* WHEN...Until midnight CST Friday night.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected.",
+                "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.",
+                "response": "Monitor",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWCRP"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS44 KCRP 191837"
+                    ],
+                    "NWSheadline": [
+                        "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL MIDNIGHT CST FRIDAY NIGHT"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KCRP.CF.Y.0025.000000T0000Z-261121T0600Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-21T00:00:00-06:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.296df863eb154ce11abbea0ac96c55a984076c50.001.1,2026-11-18T12:57:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.11d948109f21c2da3e1315a4c97a7beabae2d4d4.001.1,2026-11-18T09:56:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1dda9991382fdebafb31c18ee682f9e19a0b25f2.001.1,2026-11-17T22:28:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1f06bd7b276522dd26d2d25d5b93e0feae116ffd.001.1,2026-11-17T18:48:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.5cc4d3af2e051251301ce6ef365ac77e6fd29db0.002.1,2026-11-17T12:59:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.5cc4d3af2e051251301ce6ef365ac77e6fd29db0.001.1,2026-11-17T12:59:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.72785144d468dfc4a1dfb011adf2789678dd8d2f.001.1,2026-11-16T23:22:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.0031146a47a58e058776b0015d3245f6a6d8ff5d.001.1,2026-11-16T16:49:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.da52aa5bdab62d096a63422335c94be5986016e6.001.1,2026-11-16T00:44:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.857dcd9f40e5723d42e33270cd8808a4ac4cf6be.001.1,2026-11-15T13:53:00-06:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.c989205c158b3053443ed06532b366af00f64879.001.1,2026-11-15T04:15:00-06:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "CFY"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories for Texas",
+    "updated": "2026-11-20T00:05:00+00:00"
+}

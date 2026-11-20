@@ -1,0 +1,33 @@
+{
+  "name": "restaurant-social-media-skills",
+  "description": "3 skills for restaurant owners and chefs in Claude and Codex: a monthly social media content calendar, a post writer that checks FTC review incentives, all-in prices for ticketed dinners, alcohol wording (21+, no drink up), dietary and allergen claims, and the Menu Calendar that turns your menu CSV and the 7-day forecast into two weeks of specials posts. Business memory, drafts in Publora, a daily autopilot.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Serge Bulaev",
+    "url": "https://github.com/sergebulaev"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sergebulaev/restaurant-social-media-skills",
+  "keywords": [
+    "restaurant",
+    "restaurant-marketing",
+    "restaurant-social-media",
+    "food",
+    "menu",
+    "social-media",
+    "content-calendar",
+    "ftc",
+    "alcohol",
+    "claude-skills",
+    "codex-skills",
+    "agent-skills"
+  ],
+  "userConfig": {
+    "memory_dir": {
+      "type": "directory",
+      "title": "Business memory folder",
+      "description": "Folder for restaurant-memory (profile, voice, rules, facts). Leave empty to use ./restaurant-memory in the working folder.",
+      "required": false
+    }
+  }
+}

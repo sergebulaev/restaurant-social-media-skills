@@ -1,0 +1,798 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e32e136969fb5972c1fa57107228588a8bd634fd.001.1",
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -119.55,
+                            36.75
+                        ],
+                        [
+                            -119.45,
+                            36.9
+                        ],
+                        [
+                            -119.4,
+                            37.05
+                        ],
+                        [
+                            -119.16,
+                            37.07
+                        ],
+                        [
+                            -119.15,
+                            36.89
+                        ],
+                        [
+                            -119.25,
+                            36.73
+                        ],
+                        [
+                            -119.55,
+                            36.75
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e32e136969fb5972c1fa57107228588a8bd634fd.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.e32e136969fb5972c1fa57107228588a8bd634fd.001.1",
+                "areaDesc": "Fresno, CA",
+                "geocode": {
+                    "SAME": [
+                        "006019"
+                    ],
+                    "UGC": [
+                        "CAC019"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/county/CAC019"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-19T13:38:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2789fed1282362d6328810b01363431b5a0daf76.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.2789fed1282362d6328810b01363431b5a0daf76.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-19T14:02:00-08:00"
+                    }
+                ],
+                "sent": "2026-11-19T14:20:00-08:00",
+                "effective": "2026-11-19T14:20:00-08:00",
+                "onset": "2026-11-19T14:20:00-08:00",
+                "expires": "2026-11-19T14:30:00-08:00",
+                "ends": "2026-11-19T14:30:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Severe Thunderstorm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Hanford CA",
+                "headline": "Severe Thunderstorm Warning issued November 19 at 2:20PM PST until November 19 at 2:30PM PST by NWS Hanford CA",
+                "description": "The storms which prompted the warning have weakened below severe\nlimits, and no longer pose an immediate threat to life or property.\nTherefore, the warning will be allowed to expire. However, small hail\nand gusty winds are still possible with these thunderstorms.",
+                "instruction": null,
+                "response": "Shelter",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "SVSHNX"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS56 KHNX 192220"
+                    ],
+                    "NWSheadline": [
+                        "SEVERE THUNDERSTORM WARNING WILL EXPIRE AT 230 PM PST FOR NORTHEASTERN FRESNO COUNTY"
+                    ],
+                    "eventMotionDescription": [
+                        "2026-11-19T22:02:00-00:00...storm...266DEG...22KT...37.0,-119.25 36.89,-119.28 36.8,-119.34"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.EXP.KHNX.SV.W.0018.000000T0000Z-261119T2230Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-19T14:30:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "SVS"
+                    ],
+                    "NationalWeatherService": [
+                        "SVW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2789fed1282362d6328810b01363431b5a0daf76.001.1",
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -119.55,
+                            36.75
+                        ],
+                        [
+                            -119.45,
+                            36.9
+                        ],
+                        [
+                            -119.4,
+                            37.05
+                        ],
+                        [
+                            -119.16,
+                            37.07
+                        ],
+                        [
+                            -119.15,
+                            36.89
+                        ],
+                        [
+                            -119.25,
+                            36.73
+                        ],
+                        [
+                            -119.55,
+                            36.75
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2789fed1282362d6328810b01363431b5a0daf76.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.2789fed1282362d6328810b01363431b5a0daf76.001.1",
+                "areaDesc": "Fresno, CA",
+                "geocode": {
+                    "SAME": [
+                        "006019"
+                    ],
+                    "UGC": [
+                        "CAC019"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/county/CAC019"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-19T13:38:00-08:00"
+                    }
+                ],
+                "sent": "2026-11-19T14:02:00-08:00",
+                "effective": "2026-11-19T14:02:00-08:00",
+                "onset": "2026-11-19T14:02:00-08:00",
+                "expires": "2026-11-19T14:30:00-08:00",
+                "ends": "2026-11-19T14:30:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Severe Thunderstorm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Hanford CA",
+                "headline": "Severe Thunderstorm Warning issued November 19 at 2:02PM PST until November 19 at 2:30PM PST by NWS Hanford CA",
+                "description": "At 202 PM PST, severe thunderstorms were located along a line from 26\nmiles north of Orange Cove to 12 miles north of Orange Cove, or along\na line from 27 miles northeast of Clovis to 20 miles east of Clovis,\nmoving east at 25 mph.\n\nHAZARD...60 mph wind gusts and quarter size hail.\n\nSOURCE...Radar indicated.\n\nIMPACT...Hail damage to vehicles is expected. Expect wind damage to\nroofs, siding, and trees.\n\nLocations impacted include...\nTrimmer Springs, Fence Meadow and Shaver Lake.",
+                "instruction": "Seek shelter inside a well-built structure and stay away from\nwindows. These storms are capable of producing damaging winds and\nlarge hail.\n\nTornadoes can develop quickly from severe thunderstorms. Seek shelter\nimmediately in an interior room on the lowest floor of a well-built\nstructure.\n\nContinuous cloud to ground lightning is occurring with these storms.\nLightning is one of nature's leading killers. Remember, if you can\nhear thunder, you are close enough to be struck by lightning.",
+                "response": "Shelter",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "SVSHNX"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS56 KHNX 192202"
+                    ],
+                    "NWSheadline": [
+                        "SEVERE THUNDERSTORM WARNING REMAINS IN EFFECT UNTIL 230 PM PST FOR NORTHEASTERN FRESNO COUNTY"
+                    ],
+                    "eventMotionDescription": [
+                        "2026-11-19T21:38:00-00:00...storm...266DEG...22KT...36.99,-119.43 36.88,-119.46 36.79,-119.52"
+                    ],
+                    "windThreat": [
+                        "RADAR INDICATED"
+                    ],
+                    "maxWindGust": [
+                        "60 MPH"
+                    ],
+                    "hailThreat": [
+                        "RADAR INDICATED"
+                    ],
+                    "maxHailSize": [
+                        "1.00"
+                    ],
+                    "tornadoDetection": [
+                        "POSSIBLE"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KHNX.SV.W.0018.000000T0000Z-261119T2230Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-19T14:30:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "SVS"
+                    ],
+                    "NationalWeatherService": [
+                        "SVW"
+                    ]
+                },
+                "replacedBy": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e32e136969fb5972c1fa57107228588a8bd634fd.001.1",
+                "replacedAt": "2026-11-19T14:20:00-08:00"
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.642da4bd28f869bfc8568093b5025953da895df9.001.1",
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -119.66,
+                            36.83
+                        ],
+                        [
+                            -119.72,
+                            36.97
+                        ],
+                        [
+                            -119.66,
+                            37.01
+                        ],
+                        [
+                            -119.64,
+                            37.04
+                        ],
+                        [
+                            -119.63,
+                            37.03
+                        ],
+                        [
+                            -119.63,
+                            37.02
+                        ],
+                        [
+                            -119.62,
+                            37.03
+                        ],
+                        [
+                            -119.61,
+                            37.07
+                        ],
+                        [
+                            -119.56,
+                            37.07
+                        ],
+                        [
+                            -119.54,
+                            37.1
+                        ],
+                        [
+                            -119.55,
+                            37.12
+                        ],
+                        [
+                            -119.56,
+                            37.12
+                        ],
+                        [
+                            -119.54,
+                            37.13
+                        ],
+                        [
+                            -119.53,
+                            37.13
+                        ],
+                        [
+                            -119.51,
+                            37.15
+                        ],
+                        [
+                            -119.49,
+                            37.14
+                        ],
+                        [
+                            -119.48,
+                            37.11
+                        ],
+                        [
+                            -119.47,
+                            37.11
+                        ],
+                        [
+                            -119.47,
+                            37.13
+                        ],
+                        [
+                            -119.3,
+                            37
+                        ],
+                        [
+                            -119.66,
+                            36.83
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.642da4bd28f869bfc8568093b5025953da895df9.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.642da4bd28f869bfc8568093b5025953da895df9.001.1",
+                "areaDesc": "Fresno, CA",
+                "geocode": {
+                    "SAME": [
+                        "006019"
+                    ],
+                    "UGC": [
+                        "CAC019"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/county/CAC019"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.385daa0d001fe40e919b8bfaa7b30e8bdc66302e.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.385daa0d001fe40e919b8bfaa7b30e8bdc66302e.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-19T12:58:00-08:00"
+                    },
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b703067bdbc11bc9c7751573bcf4b17ff7a7639.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.2b703067bdbc11bc9c7751573bcf4b17ff7a7639.002.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-19T13:25:00-08:00"
+                    }
+                ],
+                "sent": "2026-11-19T13:38:00-08:00",
+                "effective": "2026-11-19T13:38:00-08:00",
+                "onset": "2026-11-19T13:38:00-08:00",
+                "expires": "2026-11-19T13:48:00-08:00",
+                "ends": "2026-11-19T13:45:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Severe Thunderstorm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Hanford CA",
+                "headline": "Severe Thunderstorm Warning issued November 19 at 1:38PM PST until November 19 at 1:45PM PST by NWS Hanford CA",
+                "description": "The storm which prompted the warning has moved out of the area.\nTherefore, the warning will be allowed to expire.",
+                "instruction": null,
+                "response": "Shelter",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "SVSHNX"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS56 KHNX 192138"
+                    ],
+                    "NWSheadline": [
+                        "SEVERE THUNDERSTORM WARNING WILL EXPIRE AT 145 PM PST FOR CENTRAL FRESNO COUNTY"
+                    ],
+                    "eventMotionDescription": [
+                        "2026-11-19T21:25:00-00:00...storm...227DEG...30KT...37.03,-119.53"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.EXP.KHNX.SV.W.0017.000000T0000Z-261119T2145Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-19T13:45:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "SVS"
+                    ],
+                    "NationalWeatherService": [
+                        "SVW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -119.63,
+                            36.75
+                        ],
+                        [
+                            -119.54,
+                            36.91
+                        ],
+                        [
+                            -119.5,
+                            37.05
+                        ],
+                        [
+                            -119.16,
+                            37.07
+                        ],
+                        [
+                            -119.15,
+                            36.89
+                        ],
+                        [
+                            -119.25,
+                            36.73
+                        ],
+                        [
+                            -119.63,
+                            36.75
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.539f31b25cea9bfb834fe6ec3d438e92408b94eb.001.1",
+                "areaDesc": "Fresno, CA",
+                "geocode": {
+                    "SAME": [
+                        "006019"
+                    ],
+                    "UGC": [
+                        "CAC019"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/county/CAC019"
+                ],
+                "references": [],
+                "sent": "2026-11-19T13:38:00-08:00",
+                "effective": "2026-11-19T13:38:00-08:00",
+                "onset": "2026-11-19T13:38:00-08:00",
+                "expires": "2026-11-19T14:30:00-08:00",
+                "ends": "2026-11-19T14:30:00-08:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Severe Thunderstorm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Hanford CA",
+                "headline": "Severe Thunderstorm Warning issued November 19 at 1:38PM PST until November 19 at 2:30PM PST by NWS Hanford CA",
+                "description": "SVRHNX\n\nThe National Weather Service in Hanford has issued a\n\n* Severe Thunderstorm Warning for...\nNortheastern Fresno County in central California...\n\n* Until 230 PM PST.\n\n* At 138 PM PST, severe thunderstorms were located along a line from\n18 miles northeast of Clovis to 6 miles north of Sanger, or along a\nline from 18 miles northeast of Clovis to 10 miles east of Clovis,\nmoving east at 25 mph.\n\nHAZARD...60 mph wind gusts and quarter size hail.\n\nSOURCE...Radar indicated.\n\nIMPACT...Hail damage to vehicles is expected. Expect wind damage to\nroofs, siding, and trees.\n\n* Locations impacted include...\nTrimmer Springs, Fancher Creek, Mountain Rest, Fence Meadow and\nShaver Lake.",
+                "instruction": "Seek shelter inside a well-built structure and stay away from\nwindows. These storms are capable of producing damaging winds and\nlarge hail.\n\nTornadoes can develop quickly from severe thunderstorms. Seek shelter\nimmediately in an interior room on the lowest floor of a well-built\nstructure.\n\nContinuous cloud to ground lightning is occurring with these storms.\nLightning is one of nature's leading killers. Remember, if you can\nhear thunder, you are close enough to be struck by lightning.",
+                "response": "Shelter",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "SVRHNX"
+                    ],
+                    "WMOidentifier": [
+                        "WUUS56 KHNX 192138"
+                    ],
+                    "eventMotionDescription": [
+                        "2026-11-19T21:37:00-00:00...storm...266DEG...22KT...36.99,-119.44 36.88,-119.47 36.79,-119.53"
+                    ],
+                    "windThreat": [
+                        "RADAR INDICATED"
+                    ],
+                    "maxWindGust": [
+                        "60 MPH"
+                    ],
+                    "hailThreat": [
+                        "RADAR INDICATED"
+                    ],
+                    "maxHailSize": [
+                        "1.00"
+                    ],
+                    "tornadoDetection": [
+                        "POSSIBLE"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.KHNX.SV.W.0018.261119T2138Z-261119T2230Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-19T14:30:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "SVR"
+                    ],
+                    "NationalWeatherService": [
+                        "SVW"
+                    ]
+                },
+                "replacedBy": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e32e136969fb5972c1fa57107228588a8bd634fd.001.1",
+                "replacedAt": "2026-11-19T14:20:00-08:00"
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b703067bdbc11bc9c7751573bcf4b17ff7a7639.002.1",
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            -119.66,
+                            36.83
+                        ],
+                        [
+                            -119.72,
+                            36.97
+                        ],
+                        [
+                            -119.66,
+                            37.01
+                        ],
+                        [
+                            -119.64,
+                            37.04
+                        ],
+                        [
+                            -119.63,
+                            37.03
+                        ],
+                        [
+                            -119.63,
+                            37.02
+                        ],
+                        [
+                            -119.62,
+                            37.03
+                        ],
+                        [
+                            -119.61,
+                            37.07
+                        ],
+                        [
+                            -119.56,
+                            37.07
+                        ],
+                        [
+                            -119.54,
+                            37.1
+                        ],
+                        [
+                            -119.55,
+                            37.12
+                        ],
+                        [
+                            -119.56,
+                            37.12
+                        ],
+                        [
+                            -119.54,
+                            37.13
+                        ],
+                        [
+                            -119.53,
+                            37.13
+                        ],
+                        [
+                            -119.51,
+                            37.15
+                        ],
+                        [
+                            -119.49,
+                            37.14
+                        ],
+                        [
+                            -119.48,
+                            37.11
+                        ],
+                        [
+                            -119.47,
+                            37.11
+                        ],
+                        [
+                            -119.47,
+                            37.13
+                        ],
+                        [
+                            -119.3,
+                            37
+                        ],
+                        [
+                            -119.66,
+                            36.83
+                        ]
+                    ]
+                ]
+            },
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2b703067bdbc11bc9c7751573bcf4b17ff7a7639.002.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.2b703067bdbc11bc9c7751573bcf4b17ff7a7639.002.1",
+                "areaDesc": "Fresno, CA",
+                "geocode": {
+                    "SAME": [
+                        "006019"
+                    ],
+                    "UGC": [
+                        "CAC019"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/county/CAC019"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.385daa0d001fe40e919b8bfaa7b30e8bdc66302e.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.385daa0d001fe40e919b8bfaa7b30e8bdc66302e.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-11-19T12:58:00-08:00"
+                    }
+                ],
+                "sent": "2026-11-19T13:25:00-08:00",
+                "effective": "2026-11-19T13:25:00-08:00",
+                "onset": "2026-11-19T13:25:00-08:00",
+                "expires": "2026-11-19T13:45:00-08:00",
+                "ends": "2026-11-19T13:45:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Observed",
+                "urgency": "Immediate",
+                "event": "Severe Thunderstorm Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Hanford CA",
+                "headline": "Severe Thunderstorm Warning issued November 19 at 1:25PM PST until November 19 at 1:45PM PST by NWS Hanford CA",
+                "description": "At 125 PM PST, a severe thunderstorm was located 17 miles northeast\nof Clovis, moving northeast at 35 mph.\n\nHAZARD...60 mph wind gusts and quarter size hail.\n\nSOURCE...Radar indicated.\n\nIMPACT...Hail damage to vehicles is expected. Expect wind damage to\nroofs, siding, and trees.\n\nLocations impacted include...\nHurley, Auberry, Mountain Rest and Friant.",
+                "instruction": "Seek shelter inside a well-built structure and stay away from\nwindows. This storm is capable of producing damaging winds and large\nhail.\n\nTornadoes can develop quickly from severe thunderstorms. Seek shelter\nimmediately in an interior room on the lowest floor of a well-built\nstructure.\n\nContinuous cloud to ground lightning is occurring with this storm.\nLightning is one of nature's leading killers. Remember, if you can\nhear thunder, you are close enough to be struck by lightning.",
+                "response": "Shelter",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "SVSHNX"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS56 KHNX 192125"
+                    ],
+                    "NWSheadline": [
+                        "SEVERE THUNDERSTORM WARNING REMAINS IN EFFECT UNTIL 145 PM PST FOR CENTRAL FRESNO COUNTY"
+                    ],
+                    "eventMotionDescription": [
+                        "2026-11-19T20:58:00-00:00...storm...227DEG...30KT...36.88,-119.74"
+                    ],
+                    "windThreat": [
+                        "RADAR INDICATED"
+                    ],
+                    "maxWindGust": [
+                        "60 MPH"
+                    ],
+                    "hailThreat": [
+                        "RADAR INDICATED"
+                    ],
+                    "maxHailSize": [
+                        "1.00"
+                    ],
+                    "tornadoDetection": [
+                        "POSSIBLE"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KHNX.SV.W.0017.000000T0000Z-261119T2145Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-11-19T13:45:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "SVS"
+                    ],
+                    "NationalWeatherService": [
+                        "SVW"
+                    ]
+                },
+                "replacedBy": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.642da4bd28f869bfc8568093b5025953da895df9.001.1",
+                "replacedAt": "2026-11-19T13:38:00-08:00"
+            }
+        }
+    ],
+    "title": "Severe Thunderstorm Warning events",
+    "updated": "2026-11-19T22:21:12+00:00",
+    "pagination": {
+        "next": "https://api.weather.gov/alerts?event%5B0%5D=Severe%20Thunderstorm%20Warning&limit=5&cursor=eyJ0IjoxNzk1MTIzNTAwLCJpIjoidXJuOm9pZDoyLjQ5LjAuMS44NDAuMC4yYjcwMzA2N2JkYmMxMWJjOWM3NzUxNTczYmNmNGIxN2ZmN2E3NjM5LjAwMi4xIn0%3D"
+    }
+}

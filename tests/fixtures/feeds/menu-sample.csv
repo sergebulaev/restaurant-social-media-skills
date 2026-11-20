@@ -1,0 +1,16 @@
+item,price,category,description,tags,available,back_on,note
+Smoked Tomato Soup,9.50,Soups,"Fire-roasted tomatoes, smoked paprika, grilled cheese croutons",soup;hot;vegetarian,yes,,FICTIONAL SAMPLE MENU (Kettle & Lark is not a real restaurant)
+Chicken and Dumpling Soup,11,Soups,"Slow-simmered chicken, carrots, herb dumplings",soup;hot,yes,,fictional
+Braised Short Rib,28,Mains,"Slow braise, root vegetable mash, gremolata",hot;comfort,yes,,fictional
+Skillet Mac and Cheese,14,Mains,"Three cheeses, toasted breadcrumbs, baked to order",hot;comfort;vegetarian,yes,,fictional
+Butternut Squash Risotto,19,Mains,"Roasted squash, sage brown butter, parmesan",hot;seasonal;vegetarian,yes,,fictional
+Smash Burger,15,Grill,"Two patties, American cheese, house pickles, fries",grill;patio,yes,,fictional
+Grilled Fish Tacos,16,Grill,"Three tacos, lime slaw, chipotle crema",grill;patio,yes,,fictional
+Market Grain Bowl,15.50,Salads,"Farro, roasted beets, greens, citrus vinaigrette",cold;patio;vegetarian,yes,,fictional
+Wings for the Game,15,Shareables,"A dozen wings, buffalo or honey garlic, blue cheese",game-day;grill,yes,,fictional
+Cider Glazed Pork Chop,26,Mains,"Bone-in chop, apple cider glaze, braised greens",hot;seasonal,yes,,fictional
+Pumpkin Bread Pudding,9,Desserts,"Brioche, pumpkin custard, salted caramel",seasonal;dessert,86,2026-11-21,fictional
+Hot Apple Cider,5,Drinks,"Mulled with cinnamon and orange, no alcohol",hot;drink,yes,,fictional
+Watermelon Lime Cooler,6,Drinks,"Watermelon, lime, mint, sparkling water, no alcohol",cold;patio;drink,yes,,fictional
+Kettle Lager (16 oz draft),7,Beer,"Local lager on draft",cold;patio;alcohol;drink,yes,,fictional
+Spiced Pear Old Fashioned,13,Cocktails,"Bourbon, spiced pear, bitters",alcohol;drink;seasonal,yes,,fictional

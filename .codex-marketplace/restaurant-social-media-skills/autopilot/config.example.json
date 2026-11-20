@@ -1,0 +1,23 @@
+{
+  "repo": "restaurant-social-media-skills",
+  "language": "en",
+  "mode": "llm",
+  "max_drafts_per_day": 1,
+  "cards": true,
+  "menu_file": "menu.csv",
+  "closed": ["2026-11-26", "2026-12-25"],
+  "thresholds": {"cold_high_max": 45, "rain_precip_min": 50, "warm_high_min": 65, "warm_precip_max": 20},
+  "platforms": ["instagram-REPLACE_WITH_YOUR_CONNECTION_ID", "facebook-REPLACE_WITH_YOUR_CONNECTION_ID"],
+  "profile": {
+    "business_name": "Your restaurant's name",
+    "address": "Street address guests use",
+    "lat": "",
+    "lon": "",
+    "patio": "no",
+    "state": "IL",
+    "alcohol_footer": "21+ only. Please enjoy responsibly.",
+    "allergen_note": "",
+    "handle": "",
+    "pixfaro_brand_kit": "no"
+  }
+}

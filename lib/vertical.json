@@ -1,0 +1,26 @@
+{
+  "slug": "restaurant",
+  "slug_prefix": "restaurant",
+  "repo": "restaurant-social-media-skills",
+  "display_name": "Restaurant Social Media Skills",
+  "memory_dir_name": "restaurant-memory",
+  "memory_env": "RESTAURANT_MEMORY_DIR",
+  "skills": {
+    "planner": "restaurant-content-planner",
+    "writer": "restaurant-post-writer",
+    "signature": "restaurant-menu-calendar"
+  },
+  "languages": [
+    "en",
+    "es"
+  ],
+  "domains": [
+    "local",
+    "weather"
+  ],
+  "feeds": [
+    "menu",
+    "nws_alerts",
+    "nws_forecast"
+  ]
+}

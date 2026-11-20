@@ -1,0 +1,42 @@
+---
+name: restaurant-social-media
+description: "Social media skills for restaurants: a monthly content calendar, posts checked for FTC review incentives, all-in ticket prices, alcohol wording and dietary claims, and the Menu Calendar that matches your menu to the National Weather Service forecast: soup on cold days, patio on warm ones. Business memory, drafts in Publora, nothing published without your yes."
+license: MIT
+---
+
+# Restaurant Social Media Skills
+
+A bundle of 3 skills for restaurant owners, chefs and restaurant managers: what to post and when, posts
+written in your voice with the FTC reviews, fees and alcohol check, a data card for the
+picture, and drafts in Publora. One signature move: Menu Calendar.
+
+## When to use this bundle
+
+- **A month of posts, or first-time setup** -> `restaurant-content-planner`
+- **One post, a caption, or checking a draft** -> `restaurant-post-writer`
+- **Two weeks of specials from the menu and the forecast, today's weather special, a back-tomorrow post for an 86'd item** -> `restaurant-menu-calendar`
+
+## Core pattern
+
+1. **Memory first.** `./restaurant-memory/`: profile, voice, rules, facts, ideas,
+   lessons, consent (`references/memory.md`).
+2. **Facts from sources.** Every number comes from a fetched feed or from
+   memory (`references/sources.md`, `lib/provenance.py`).
+3. **The check, every time.** FTC reviews, fees and alcohol plus the common rules,
+   shown with every fix (`references/compliance.md`, `references/precedence.md`).
+4. **A draft, not a post.** Publora draft with the card attached; scheduling
+   only after a yes to a read-back (`references/publishing.md`).
+
+## Shared references
+
+- `references/sources.md`, `references/calendar.md`, `references/post-ideas.md`
+- `references/compliance.md`, `references/compliance-common.md`, `references/compliance-rules.json`
+- `references/memory.md`, `references/publishing.md`, `references/images.md`, `references/autopilot.md`
+- `references/voice-rules.md`, `references/precedence.md`, `references/untrusted-content.md`
+
+## Voice rules
+
+No em dashes. Specific numbers from the source beat adjectives. The owner's
+own lines first. Full list: `references/voice-rules.md`.
+
+Not legal advice; the owner is responsible for what they publish.

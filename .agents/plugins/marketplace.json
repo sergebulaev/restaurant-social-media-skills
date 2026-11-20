@@ -1,0 +1,20 @@
+{
+  "name": "restaurant-social-media-skills",
+  "interface": {
+    "displayName": "Restaurant Social Media Skills"
+  },
+  "plugins": [
+    {
+      "name": "restaurant-social-media-skills",
+      "source": {
+        "source": "local",
+        "path": "./.codex-marketplace/restaurant-social-media-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

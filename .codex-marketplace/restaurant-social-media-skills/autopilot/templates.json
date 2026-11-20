@@ -1,0 +1,14 @@
+{
+  "rainy_special": {
+    "en": "{day_name}'s forecast from the National Weather Service: {forecast_lc}, with a {precip}% chance of precipitation and a high near {high}°{unit}.\n\nSo today's special is {item}, {price_label}. {description}.\n\nCome in out of the rain. {business_name}, {address}.",
+    "es": "Pronóstico del Servicio Meteorológico Nacional para hoy: {short_forecast}, {precip}% de probabilidad de lluvia y máxima de {high}°{unit}.\n\nEl especial de hoy: {item}, {price_label}. {description}.\n\nTe esperamos. {business_name}, {address}."
+  },
+  "cold_special": {
+    "en": "{day_name} tops out near {high}°{unit}, says the National Weather Service ({forecast_lc}).\n\nToday's special: {item}, {price_label}. {description}.\n\nWarm up with us. {business_name}, {address}.",
+    "es": "Hoy la máxima ronda los {high}°{unit}, según el Servicio Meteorológico Nacional ({short_forecast}).\n\nEl especial de hoy: {item}, {price_label}. {description}.\n\nVen a entrar en calor. {business_name}, {address}."
+  },
+  "warm_special": {
+    "en": "{day_name} looks {forecast_lc} with a high near {high}°{unit}, per the National Weather Service.{patio_line}\n\nToday's pick: {item}, {price_label}. {description}.\n\nSee you at {business_name}, {address}.",
+    "es": "Hoy: {short_forecast}, máxima de {high}°{unit}, según el Servicio Meteorológico Nacional.\n\nLa recomendación de hoy: {item}, {price_label}. {description}.\n\nTe esperamos en {business_name}, {address}."
+  }
+}
