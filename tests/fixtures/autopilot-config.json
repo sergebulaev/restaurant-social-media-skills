@@ -5,9 +5,20 @@
   "mode": "no-llm",
   "max_drafts_per_day": 1,
   "cards": false,
-  "closed": ["2026-11-26"],
-  "alert_zones": ["ILZ104", "ILC031"],
-  "platforms": ["facebook-90000000001", "instagram-90000000002"],
+  "closed": [
+    "2026-11-26"
+  ],
+  "closed_weekdays": [
+    "Monday"
+  ],
+  "alert_zones": [
+    "ILZ104",
+    "ILC031"
+  ],
+  "platforms": [
+    "facebook-90000000001",
+    "instagram-90000000002"
+  ],
   "profile": {
     "business_name": "Kettle & Lark",
     "address": "2140 W Fictional Ave, Chicago, IL",
@@ -16,6 +27,7 @@
     "patio": "yes",
     "state": "IL",
     "alcohol_footer": "21+ only. Please enjoy responsibly.",
-    "allergen_note": "Made in a kitchen that also handles wheat, milk, eggs, soy, peanuts, tree nuts, fish and shellfish. Tell your server about any allergy."
+    "allergen_note": "Made in a kitchen that also handles wheat, milk, eggs, soy, peanuts, tree nuts, fish and shellfish. Tell your server about any allergy.",
+    "service_charge": "none"
   }
 }

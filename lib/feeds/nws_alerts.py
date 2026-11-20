@@ -37,7 +37,13 @@ def parse(raw: bytes, events=None) -> list[dict]:
                     "zones": p.get("geocode", {}).get("UGC", []), "same": p.get("geocode", {}).get("SAME", []),
                     "onset": p.get("onset") or p.get("effective"), "ends": p.get("ends") or p.get("expires"),
                     "sender": p.get("senderName"), "instruction": (p.get("instruction") or "")[:500],
-                    "link": p.get("@id") or p.get("id")})
+                    "link": p.get("@id") or p.get("id"),
+                    # NWS reissues a warning under a new id at every update; the
+                    # VTEC string identifies the event across updates (dedup key).
+                    "vtec": (p.get("parameters", {}).get("VTEC") or [""])[0],
+                    "message_type": p.get("messageType"),
+                    "max_hail_size": (p.get("parameters", {}).get("maxHailSize") or [""])[0],
+                    "max_wind_gust": (p.get("parameters", {}).get("maxWindGust") or [""])[0]})
     return out
 
 

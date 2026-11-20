@@ -20,6 +20,10 @@ sys.path.insert(0, str(ROOT))
 from lib import compliance, memory, provenance, style  # noqa: E402
 from lib.feeds import menu, nws_alerts, nws_forecast  # noqa: E402
 
+_spec = importlib.util.spec_from_file_location("check_prices", ROOT / "scripts" / "check_prices.py")
+check_prices = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(check_prices)
+
 FIX = ROOT / "tests" / "fixtures"
 FEEDS = FIX / "feeds"
 PROFILE = memory.load_profile(FIX / "memory")
@@ -110,7 +114,9 @@ class Prices(unittest.TestCase):
         self.assertIn("PLUS-FEES", ids(compliance.check("Burgers $15 plus tax and gratuity", profile=PROFILE)))
 
     def test_california_fee_disclosure(self):
-        ca = {**PROFILE, "state": "CA"}
+        ca = {**PROFILE, "state": "CA", "service_charge": "18% service charge on every check"}
+        self.assertNotIn("CA-MANDATORY-FEE", ids(compliance.check("Smash Burger, $15, today",
+                                                                  profile={**ca, "service_charge": "none"})))
         self.assertIn("CA-MANDATORY-FEE", ids(compliance.check("Smash Burger, $15, today", profile=ca)))
         self.assertNotIn("CA-MANDATORY-FEE", ids(compliance.check(
             "Smash Burger, $15. A 3% service charge is added to every check.", profile=ca)))
@@ -214,6 +220,7 @@ class Trigger(unittest.TestCase):
     def test_in_between_day_closed_day_and_past_forecast(self):
         self.assertEqual(self.trig.events(self.CFG, fixtures=FEEDS, today="2026-11-21"), [])  # 64 F, dry
         self.assertEqual(self.trig.events(self.CFG, fixtures=FEEDS, today="2026-11-26"), [])  # closed
+        self.assertEqual(self.trig.events(self.CFG, fixtures=FEEDS, today="2026-11-23"), [])  # Monday, closed
         self.assertEqual(self.trig.events(self.CFG, fixtures=FEEDS, today="2026-12-10"), [])  # no forecast
 
     def test_warning_holds_promotion(self):
@@ -227,7 +234,7 @@ class Trigger(unittest.TestCase):
         tpl = json.loads((ROOT / "autopilot" / "templates.json").read_text(encoding="utf-8"))
         prof = self.CFG["profile"]
         seen = set()
-        for today in ("2026-11-20", "2026-11-22", "2026-11-23"):
+        for today in ("2026-11-20", "2026-11-22", "2026-11-24"):
             for e in self.trig.events(self.CFG, fixtures=FEEDS, today=today):
                 for lang in ("en", "es"):
                     text = tpl[e["template"]][lang].format_map({**prof, **e["fields"]})
@@ -236,6 +243,8 @@ class Trigger(unittest.TestCase):
                     self.assertEqual(provenance.unsupported_numbers(rep.text, [e["data"], prof]), [], text)
                     self.assertTrue(style.lint(rep.text)["ok"], text)
                     self.assertNotRegex(text, "[—–]")
+                    self.assertEqual(self.trig.extra_check(e, rep.text), [], text)
+                    self.assertNotIn("..", text)
                 seen.add(e["template"])
         self.assertEqual(seen, {"warm_special", "rainy_special", "cold_special"})
 
@@ -256,6 +265,222 @@ class Trigger(unittest.TestCase):
         game = next(r for r in rows if r["slot"] == "event: game-day")
         self.assertEqual((game["item"], game["price"]), ("Wings for the Game", "$15"))
         self.assertFalse([r for r in rows if r["item"] in ("Kettle Lager (16 oz draft)", "Spiced Pear Old Fashioned")])
+
+
+class ReviewExamples(unittest.TestCase):
+    """The 'Fails' column of compliance.md, Reviews."""
+
+    def test_fails_examples_fail(self):
+        for t in ("Leave us a 5-star review and get a free dessert!",
+                  "Show your review at the bar for a free drink"):
+            rep = compliance.autofix(t, profile=PROFILE)
+            self.assertIn("FTC-REVIEW-INCENTIVE", ids(rep), t)
+            self.assertEqual(rep.verdict, "FAIL", t)
+
+    def test_passes_examples_pass(self):
+        rep = compliance.autofix("If you liked dinner, an honest review on Google helps a small kitchen.",
+                                 profile=PROFILE)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+
+
+class PriceMatch(unittest.TestCase):
+    def setUp(self):
+        self.menu = check_prices.load_menu((FEEDS / menu.FIXTURE).read_bytes())
+
+    def test_wrong_prices_fail(self):
+        for t in ("Chicken and Dumpling Soup, $15", "Braised Short Rib, $11", "Soup's only $9 today"):
+            self.assertTrue(check_prices.check(t, self.menu), t)
+
+    def test_right_prices_pass(self):
+        for t in ("Chicken and Dumpling Soup, $11", "Smoked Tomato Soup, $9.50, all day",
+                  "Today's pick: Grilled Fish Tacos, $16. Three tacos, lime slaw.", "Braised Short Rib, $28"):
+            self.assertEqual(check_prices.check(t, self.menu), [], t)
+
+    def test_price_not_on_menu_needs_a_source(self):
+        t = "Thanksgiving Eve wine dinner: $102 per person, all-in."
+        self.assertTrue(check_prices.check(t, self.menu))
+        self.assertEqual(check_prices.check(t, self.menu, check_prices.allowed_from(["$102 total"])), [])
+
+    def test_cli_exit_codes(self):
+        import subprocess
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("Braised Short Rib, $11")
+        out = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_prices.py"), f.name, "--menu",
+                              str(FEEDS / menu.FIXTURE)], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 1, out.stdout)
+        self.assertIn("PRICE-MATCH", out.stdout)
+
+    def test_trigger_extra_check(self):
+        trig = trigger()
+        cfg = json.loads((FIX / "autopilot-config.json").read_text(encoding="utf-8"))
+        e = trig.events(cfg, fixtures=FEEDS, today="2026-11-22")[0]
+        self.assertTrue(trig.extra_check(e, "Chicken and Dumpling Soup, $15"))
+        self.assertEqual(trig.extra_check(e, "Chicken and Dumpling Soup, $11"), [])
+
+
+class Massachusetts(unittest.TestCase):
+    MA = {**PROFILE, "state": "MA"}
+
+    def test_blocked(self):
+        for t in ("The drinks are on us tonight", "First round is on the house", "Margaritas are $7 tonight only",
+                  "Half-price bottles of wine on Tuesdays", "Happy hour 3 to 6 pm: $5 drafts.",
+                  "$5 margaritas every Tuesday", "Bottomless mimosas on Sunday", "Free drinks for the birthday table"):
+            rep = compliance.autofix(t, profile=self.MA)
+            self.assertIn("MA-HAPPY-HOUR", ids(rep), t)
+            self.assertEqual(rep.verdict, "FAIL", t)
+
+    def test_all_week_price_allowed(self):
+        self.assertNotIn("MA-HAPPY-HOUR", ids(compliance.check("Our margarita is $12 every day of the week.",
+                                                               profile=self.MA)))
+        self.assertNotIn("MA-HAPPY-HOUR", ids(compliance.check("The drinks are on us tonight", profile=PROFILE)))
+
+
+class AlcoholWords(unittest.TestCase):
+    def test_cooking_and_alcohol_free_get_no_21_line(self):
+        for t in ("Beer-battered fish and chips", "Penne alla vodka", "Rum-glazed pork belly",
+                  "Pork chop with bourbon glaze", "Short rib braised in red wine", "Rum cake for dessert",
+                  "Beer cheese and pretzels", "Red wine sauce on the steak", "Zero-proof cocktails and alcohol-free beer",
+                  "Non-alcoholic wine by the bottle", "Mocktails on the patio", "Apple cider, hot and mulled",
+                  "For the sake of soup"):
+            self.assertEqual(ids(compliance.check(t, profile=PROFILE)) & {"ALCOHOL-21-LINE", "DRINK-SPECIAL-STATE"},
+                             set(), t)
+
+    def test_drinks_get_the_21_line(self):
+        for t in ("Mojitos on the patio", "Palomas all summer", "Sake flights", "Soju tonight",
+                  "Hard seltzer in the cooler", "Hard cider on draft", "Wine by the glass",
+                  "Reds and whites from small producers"):
+            self.assertIn("ALCOHOL-21-LINE", ids(compliance.check(t, profile=PROFILE)), t)
+
+    def test_alcohol_categories_never_auto(self):
+        trig = trigger()
+        for cat in ("Beer", "Wine", "Cocktails", "Spirits", "Bar"):
+            self.assertTrue(trig.is_alcohol({"item": "X", "tags": ["patio"], "category": cat}), cat)
+        self.assertFalse(trig.is_alcohol({"item": "Hot Apple Cider", "tags": ["hot"], "category": "Drinks"}))
+
+
+class AllergenClaims(unittest.TestCase):
+    def test_cross_contact_promises_blocked(self):
+        for t in ("Our dedicated fryer means zero cross-contamination", "No cross-contact in our kitchen",
+                  "Zero cross-contamination, promise"):
+            rep = compliance.autofix(t, profile=PROFILE)
+            self.assertIn("ALLERGEN-SAFETY-PROMISE", ids(rep), t)
+            self.assertEqual(rep.verdict, "FAIL", t)
+
+    def test_dedicated_kitchen_is_flagged_not_contradicted(self):
+        for t in ("We have a dedicated gluten-free fryer for the fries.",
+                  "Ours is a dedicated gluten-free kitchen."):
+            rep = compliance.autofix(t, profile=PROFILE)
+            self.assertIn("DEDICATED-FACILITY-CLAIM", ids(rep), t)
+            self.assertNotIn("also handles wheat", rep.text, t)
+            self.assertEqual(rep.applied, [], t)
+            self.assertEqual(rep.verdict, "REVIEW", t)
+
+
+class Superlatives(unittest.TestCase):
+    def test_according_to_us_does_not_excuse(self):
+        self.assertIn("SUPERLATIVE-UNPROVEN", ids(compliance.check("Best tacos in town, according to us", profile=PROFILE)))
+        self.assertNotIn("SUPERLATIVE-UNPROVEN", ids(compliance.check(
+            "Best tacos in town, according to Chicago Magazine", profile=PROFILE)))
+
+
+class ForecastAndDays(unittest.TestCase):
+    def setUp(self):
+        self.trig = trigger()
+        self.cfg = json.loads((FIX / "autopilot-config.json").read_text(encoding="utf-8"))
+
+    def _periods(self, day_precip, night_precip, high="50"):
+        return [{"name": "Friday", "start": "2026-11-20T06:00:00-06:00", "end": "", "date": "2026-11-20",
+                 "is_daytime": True, "temperature": high, "unit": "F", "precip": day_precip,
+                 "short_forecast": "Partly Sunny", "detailed_forecast": "", "wind": ""},
+                {"name": "Friday Night", "start": "2026-11-20T18:00:00-06:00", "end": "", "date": "2026-11-20",
+                 "is_daytime": False, "temperature": "40", "unit": "F", "precip": night_precip,
+                 "short_forecast": "Rain Likely", "detailed_forecast": "", "wind": ""}]
+
+    def test_day_chance_with_day_text(self):
+        day = self.trig.day_rows(nws_forecast.parse((FEEDS / nws_forecast.FIXTURE).read_bytes()))
+        sun = next(d for d in day if d["date"] == "2026-11-22")
+        self.assertEqual((sun["day_precip"], sun["night_precip"]), ("94", "15"))
+        self.assertEqual(self.trig.classify(sun), "rainy")
+
+    def test_night_only_rain_says_tonight(self):
+        day = self.trig.day_rows(self._periods("10", "70"))[0]
+        self.assertEqual(self.trig.classify(day), "rainy_tonight")
+        sp = self.trig.special(day, menu.parse((FEEDS / menu.FIXTURE).read_bytes()), {})
+        self.assertEqual(sp["data"]["precip"], "70")
+        self.assertIn("tonight", sp["fields"]["rain_line_en"])
+        self.assertNotIn("10%", sp["fields"]["rain_line_en"])
+        tpl = json.loads((ROOT / "autopilot" / "templates.json").read_text(encoding="utf-8"))
+        text = tpl["rainy_special"]["en"].format_map({**self.cfg["profile"], **sp["fields"]})
+        self.assertEqual(provenance.unsupported_numbers(text, [sp["data"], self.cfg["profile"]]), [], text)
+
+    def test_warm_day_ignores_a_wet_night(self):
+        day = self.trig.day_rows(self._periods("0", "30", high="70"))[0]
+        self.assertEqual(self.trig.classify(day), "warm")
+
+    def test_empty_description_has_no_double_period(self):
+        m = [{"item": "Plain Soup", "price": "8", "category": "Soups", "description": "", "tags": ["soup"],
+              "available": "yes"}]
+        day = self.trig.day_rows(self._periods("80", "10"))[0]
+        sp = self.trig.special(day, m, {})
+        tpl = json.loads((ROOT / "autopilot" / "templates.json").read_text(encoding="utf-8"))
+        for lang in ("en", "es"):
+            text = tpl["rainy_special"][lang].format_map({**self.cfg["profile"], **sp["fields"]})
+            self.assertNotIn("..", text)
+            self.assertIn("Plain Soup, $8.\n", text)
+        self.assertIn("probabilidad de precipitación", tpl["rainy_special"]["es"].format_map(
+            {**self.cfg["profile"], **sp["fields"]}))
+
+    def test_trailing_period_in_description_stripped(self):
+        m = [{"item": "Dot Soup", "price": "8", "category": "Soups", "description": "Leeks, potato.",
+              "tags": ["soup"], "available": "yes"}]
+        sp = self.trig.special(self.trig.day_rows(self._periods("80", "10"))[0], m, {})
+        self.assertEqual(sp["fields"]["description_line"], " Leeks, potato.")
+
+    def test_patio_held_by_wind_advisory(self):
+        alerts = [{"id": "x", "event": "Wind Advisory", "zones": ["ILZ104"], "same": []}]
+        self.assertTrue(self.trig.patio_holds(alerts, ["ILZ104"]))
+        self.assertFalse(self.trig.patio_holds(alerts, ["CAZ001"]))
+
+    def test_closed_days_not_planned(self):
+        rows = self.trig.plan(menu.parse((FEEDS / menu.FIXTURE).read_bytes()),
+                              nws_forecast.parse((FEEDS / nws_forecast.FIXTURE).read_bytes()), "2026-11-20", 14,
+                              holidays=__import__("lib.feeds.holidays", fromlist=["parse"]).parse(
+                                  (FEEDS / "holidays-2026-us.json").read_bytes()),
+                              closed=["2026-11-26"], closed_weekdays=["Monday"])
+        dates = {r["date"] for r in rows}
+        self.assertNotIn("2026-11-26", dates)
+        self.assertNotIn("2026-11-23", dates)
+        self.assertNotIn("2026-11-30", dates)
+        self.assertIn("2026-11-22", dates)
+
+    def test_plan_cli_closed(self):
+        import subprocess
+        out = subprocess.run([sys.executable, str(ROOT / "autopilot" / "trigger.py"), "--plan", "--menu",
+                              str(FEEDS / menu.FIXTURE), "--forecast", str(FEEDS / nws_forecast.FIXTURE),
+                              "--start", "2026-11-20", "--closed", "2026-11-26", "--closed-weekdays", "Monday"],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        dates = {r["date"] for r in json.loads(out.stdout)["rows"]}
+        self.assertFalse(dates & {"2026-11-23", "2026-11-26", "2026-11-30"})
+
+    def test_empty_state_refused(self):
+        cfg = {**self.cfg, "profile": {**self.cfg["profile"], "state": ""}}
+        with self.assertRaises(RuntimeError) as cm:
+            self.trig.events(cfg, fixtures=FEEDS, today="2026-11-22")
+        self.assertIn("state", str(cm.exception))
+
+    def test_ca_none_service_charge_still_drafts(self):
+        import subprocess
+        import tempfile
+        cfg = {**self.cfg, "profile": {**self.cfg["profile"], "state": "CA", "service_charge": "none"}}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "c.json"
+            p.write_text(json.dumps(cfg))
+            out = subprocess.run([sys.executable, str(ROOT / "autopilot" / "watch.py"), "--fixtures", str(FEEDS),
+                                  "--config", str(p), "--state", str(Path(d) / "s.json"), "--dry-run", "--no-llm",
+                                  "--today", "2026-11-22"], capture_output=True, text=True)
+        self.assertIn("would draft", out.stdout, out.stdout + out.stderr)
 
 
 if __name__ == "__main__":

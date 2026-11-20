@@ -142,7 +142,9 @@ def main() -> int:
     voice = (ROOT / config["voice_file"]).read_text(encoding="utf-8") if config.get("voice_file") else ""
 
     try:
-        events = trigger.events(config, fixtures=args.fixtures, today=today)
+        # The trigger gets a date only when one was forced (tests); otherwise it
+        # decides "today" itself (report days, local time zones differ by source).
+        events = trigger.events(config, fixtures=args.fixtures, today=args.today or "")
     except Exception as exc:  # a dead feed must not look like a quiet day
         summary(f"Source check failed: {exc}. Nothing drafted. Use the manual path in references/sources.md.")
         return 3
@@ -159,27 +161,33 @@ def main() -> int:
     drafted = state["drafts_by_day"].get(today, 0)
     for event in events:
         eid = event["id"]
-        if eid in state["seen"]:
-            continue
+        seen = state["seen"].get(eid)
+        if seen and not (seen.get("result") == "rejected" and seen.get("tries", 1) < 2):
+            continue  # drafted already, or rejected twice: a third model try is not worth it
         if drafted >= limit:
             summary(f"Daily limit of {limit} drafts reached; {eid} waits for tomorrow.")
             break
         try:
-            text = (from_model(event, profile, voice, rules_digest(rules, profile.get("state", "")), language, platforms)
-                    if use_llm else from_template(event, templates, profile, language))
+            lang = event.get("language", language)  # an event may carry its own language (EN/ES bundles)
+            text = (from_model(event, profile, voice, rules_digest(rules, profile.get("state", "")), lang, platforms)
+                    if use_llm else from_template(event, templates, profile, lang))
         except Exception as exc:
             summary(f"- {eid}: could not write ({exc}); skipped.")
             continue
-        report = compliance.autofix(text, profile=profile, rules=rules, language=language)
+        report = compliance.autofix(text, profile=profile, rules=rules, language=event.get("language", language))
         text = report.text
         bad_numbers = provenance.unsupported_numbers(text, [event["data"], profile])
+        # A vertical may add its own check (e.g. recall posts naming no brand the
+        # FDA notice does not name): trigger.extra_check(event, text) -> [problems].
+        extra = getattr(trigger, "extra_check", lambda e, t: [])(event, text)
         voice_check = style.lint(text)
-        if report.verdict != "PASS" or bad_numbers or not voice_check["ok"]:
-            reasons = [f.line() for f in report.findings]
+        if report.verdict != "PASS" or bad_numbers or not voice_check["ok"] or extra:
+            reasons = [f.line() for f in report.findings] + [f"vertical check: {x}" for x in extra]
             reasons += [f"number without source: {n}" for n in bad_numbers]
             reasons += [f"voice: {v['code']} {v['match']}" for v in voice_check["strict"]]
             summary(f"- {eid}: NOT drafted, check {report.verdict}:\n  " + "\n  ".join(reasons))
-            state["seen"][eid] = {"date": today, "result": "rejected"}
+            state["seen"][eid] = {"date": today, "result": "rejected",
+                                  "tries": (seen or {}).get("tries", 0) + 1}
             continue
 
         media, card_note = [], ""

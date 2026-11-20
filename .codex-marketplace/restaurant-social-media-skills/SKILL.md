@@ -1,6 +1,6 @@
 ---
 name: restaurant-social-media
-description: "Social media skills for restaurants: a monthly content calendar, posts checked for FTC review incentives, all-in ticket prices, alcohol wording and dietary claims, and the Menu Calendar that matches your menu to the National Weather Service forecast: soup on cold days, patio on warm ones. Business memory, drafts in Publora, nothing published without your yes."
+description: "Social media skills for restaurants: a monthly content calendar, posts checked for FTC review incentives, all-in ticket prices, alcohol wording and dietary claims, and the Menu Calendar that matches your menu to the National Weather Service forecast: soup on cold days, patio on warm ones. Business memory, drafts in Publora, nothing published without your yes. Not for other industries or ad campaigns (use a general social media skill)."
 license: MIT
 ---
 

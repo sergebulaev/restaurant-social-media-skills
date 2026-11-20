@@ -7,7 +7,7 @@
       "level": "fix",
       "title": "Alcohol post without the 21+ line",
       "if_any": [
-        "\\b(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\b"
+        "\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b"
       ],
       "unless_any": [
         "\\b21\\s?\\+",
@@ -61,8 +61,8 @@
       "level": "block",
       "title": "Health, energy or diet claim for an alcoholic drink",
       "if_any": [
-        "\\b(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\b[^.\\n]{0,50}\\b(healthy|healthier|good for (you|your)|heart[- ]healthy|antioxidants?|vitamins?|detox|hangover (cure|fix|remedy)|cures?|remedy|medicinal|boosts? (your )?(energy|immunity|immune)|energy boost|energi[sz](e|ing)|low[- ]cal(orie)?|guilt[- ]free|saludable)\\b",
-        "\\b(healthy|healthier|good for (you|your)|heart[- ]healthy|antioxidants?|vitamins?|detox|hangover (cure|fix|remedy)|cures?|remedy|medicinal|boosts? (your )?(energy|immunity|immune)|energy boost|energi[sz](e|ing)|low[- ]cal(orie)?|guilt[- ]free|saludable)\\b[^.\\n]{0,50}\\b(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\b"
+        "\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b[^.\\n]{0,50}\\b(healthy|healthier|good for (you|your)|heart[- ]healthy|antioxidants?|vitamins?|detox|hangover (cure|fix|remedy)|cures?|remedy|medicinal|boosts? (your )?(energy|immunity|immune)|energy boost|energi[sz](e|ing)|low[- ]cal(orie)?|guilt[- ]free|saludable)\\b",
+        "\\b(healthy|healthier|good for (you|your)|heart[- ]healthy|antioxidants?|vitamins?|detox|hangover (cure|fix|remedy)|cures?|remedy|medicinal|boosts? (your )?(energy|immunity|immune)|energy boost|energi[sz](e|ing)|low[- ]cal(orie)?|guilt[- ]free|saludable)\\b[^.\\n]{0,50}\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b"
       ],
       "message": "Do not suggest a drink is healthy, energizing, a cure (hangover included) or diet-friendly. Federal rules bar producers, importers and wholesalers from health claims; a restaurant is outside those rules, but the claim is still unproven and deceptive under the FTC Act.",
       "source": "27 CFR 4.64(i), 5.235(d), 7.235(e) (TTB; bind producers, importers and wholesalers, not retailers: 4.60, 5.231, 7.231); FTC Act §5",
@@ -73,8 +73,8 @@
       "level": "flag",
       "title": "Alcohol next to something that appeals to minors",
       "if_any": [
-        "\\b(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\b[^.\\n]{0,60}\\b(kids?|children|child|teens?|teenagers?|students?|spring break|back to school|under 21|toys?|cartoons?|candy|niños)\\b",
-        "\\b(kids?|children|child|teens?|teenagers?|students?|spring break|back to school|under 21|toys?|cartoons?|candy|niños)\\b[^.\\n]{0,60}\\b(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\b"
+        "\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b[^.\\n]{0,60}\\b(kids?|children|child|teens?|teenagers?|students?|spring break|back to school|under 21|toys?|cartoons?|candy|niños)\\b",
+        "\\b(kids?|children|child|teens?|teenagers?|students?|spring break|back to school|under 21|toys?|cartoons?|candy|niños)\\b[^.\\n]{0,60}\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b"
       ],
       "message": "Keep alcohol away from kids' menus, students, cartoons and candy in the same sentence or picture. A family post and a drink post are two posts.",
       "source": "Meta Advertising Standards, Alcohol; Beer Institute and DISCUS advertising codes (voluntary, not re-checked 2026-11-19); the TTB advertising rules do not address minors (checked 2026-11-19)",
@@ -89,11 +89,12 @@
         "\\bhora feliz\\b",
         "\\b(2|two)[- ]for[- ](1|one)\\b",
         "\\bBOGO\\b",
-        "\\bhalf[- ](price|off) (beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)",
-        "\\$\\s?\\d+(\\.\\d{2})?\\s+(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\b",
-        "\\b(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\s+(for|at|just|only)\\s+\\$\\s?\\d",
-        "\\bfree (drinks?|shots?|beers?|rounds?|mimosas?|glass of wine)\\b",
-        "\\bladies drink free\\b"
+        "\\bhalf[- ](price|off)\\s+(\\w+\\s+){0,3}(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)",
+        "\\$\\s?\\d+(\\.\\d{2})?\\s+(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b",
+        "\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\s+(for|at|just|only|is|are|now)\\s+(just |only )?\\$\\s?\\d",
+        "(?<!alcohol-)(?<!alcohol )(?<!gluten-)\\bfree (drinks?|shots?|beers?|rounds?|mimosas?|glass of wine)\\b",
+        "\\bladies drink free\\b",
+        "\\b(drinks?|rounds?|shots?|beers?|first round|next round|mimosas?|cocktails?|margaritas?|wine)\\b[^.\\n]{0,30}\\b(on us|on the house|our treat)\\b"
       ],
       "message": "Some states restrict drink discounts, happy hours or advertising them (Massachusetts: blocked by its own rule). Check your state's liquor rules for the day and the price before posting.",
       "source": "204 CMR 4.03 (Massachusetts, verified); other states vary (not verified one by one)",
@@ -110,11 +111,12 @@
         "\\bhappy hours?\\b",
         "\\b(2|two)[- ]for[- ](1|one)\\b",
         "\\bBOGO\\b",
-        "\\bhalf[- ](price|off) (beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)",
+        "\\bhalf[- ](price|off)\\s+(\\w+\\s+){0,3}(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)",
+        "\\b(drinks?|rounds?|shots?|beers?|first round|next round|mimosas?|cocktails?|margaritas?|wine)\\b[^.\\n]{0,30}\\b(on us|on the house|our treat)\\b",
         "\\b(bottomless|unlimited|endless) (mimosas?|drinks?|beers?|wine|sangria|margaritas?|cocktails?)\\b",
-        "\\bfree (drinks?|shots?|beers?|rounds?|mimosas?)\\b",
+        "(?<!alcohol-)(?<!alcohol )(?<!gluten-)\\bfree (drinks?|shots?|beers?|rounds?|mimosas?)\\b",
         "\\bdrinking (games?|contests?)\\b",
-        "(\\$\\s?\\d+(\\.\\d{2})?\\s+(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)|(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?(?! (braise|braised|sauce|reduction|glaze|vinaigrette|vinegar))|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)\\s+(for|at|just|only)\\s+\\$\\s?\\d)[^.\\n]{0,40}\\b(tonight|today|this (weekend|week)|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays?|until \\d|from \\d|\\d ?(am|pm)\\b)"
+        "(\\$\\s?\\d+(\\.\\d{2})?\\s+(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)|(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\s+(for|at|just|only|is|are|now)\\s+(just |only )?\\$\\s?\\d)[^.\\n]{0,40}\\b(tonight|today|this (weekend|week)|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays?|until \\d|from \\d|\\d ?(am|pm)\\b)"
       ],
       "message": "Massachusetts licensees may not offer free drinks, drinks below the price charged the rest of the calendar week, unlimited drinks for a fixed price, or drinking games, and may not advertise or promote them in any way. A drink price that holds all week, free food, or a drink inside a meal package (204 CMR 4.04) is fine.",
       "source": "204 CMR 4.03(1)(a)-(h) and 4.03(2) (Massachusetts ABCC; compliance reminder re-issued 2025-10-10)",
@@ -160,6 +162,13 @@
       "states": [
         "CA"
       ],
+      "unless_profile": {
+        "service_charge": [
+          "",
+          "none",
+          "no"
+        ]
+      },
       "if_any": [
         "\\$\\s?\\d"
       ],
@@ -169,7 +178,7 @@
         "\\bno (service charge|mandatory fee|surcharge)\\b",
         "\\ball[- ]in\\b"
       ],
-      "message": "In California a restaurant or bar may add a mandatory fee only if it is shown clearly and conspicuously, with its purpose, on any advertisement or menu that shows a price. If you add one (service_charge in the profile), state it and what it pays for in the post; if you do not, ignore this flag.",
+      "message": "In California a restaurant or bar may add a mandatory fee only if it is shown clearly and conspicuously, with its purpose, on any advertisement or menu that shows a price. It runs only when service_charge in the profile names one: state it and what it pays for in the post.",
       "source": "California Civil Code 1770(a)(29)(D)(ii), added by SB 1524 (Stats. 2024, ch. 43, in effect 2024-06-29)",
       "checked": "2026-11-19"
     },
@@ -196,7 +205,8 @@
         "\\bcross[- ]contact\\b",
         "\\bshared (kitchen|fryer|equipment)\\b",
         "\\b(tell|inform|ask) (your server|us|our staff)\\b[^.\\n]{0,40}\\ballerg",
-        "\\bcocina que (tambi[eé]n )?(maneja|usa)\\b"
+        "\\bcocina que (tambi[eé]n )?(maneja|usa)\\b",
+        "\\b(dedicated|separate) (gluten[- ]free|allergen[- ]free|nut[- ]free|celiac[- ]safe) (kitchen|fryer|facility|prep area|line|bakery)\\b|\\b(100\\s?% |entirely |completely )?(gluten|allergen|nut|peanut)[- ]free (kitchen|facility|bakery|restaurant)\\b"
       ],
       "append": "{allergen_note}",
       "message": "A free-from claim needs the kitchen's allergen note (allergen_note in the profile): shared kitchen, ask the server. It protects the guest with an allergy and the restaurant.",
@@ -208,16 +218,28 @@
       "level": "block",
       "title": "Promise that a dish is safe for people with allergies",
       "if_any": [
-        "\\b100\\s?% (gluten|nut|peanut|dairy|allergen)[- ]free\\b",
+        "\\b100\\s?% (gluten|nut|peanut|dairy|allergen)[- ]free\\b(?! (kitchen|facility|bakery|restaurant|menu))",
         "\\bsafe for (anyone|everyone|all|people) with\\b",
+        "\\b(zero|no) (risk of )?cross[- ](contamination|contact)\\b",
+        "\\bdedicated\\b[^.\\n]{0,40}\\b(fryer|kitchen|prep area|facility|line)\\b[^.\\n]{0,20}\\bmeans\\b",
         "\\bsafe for (allergies|celiacs?|nut allergies|peanut allergies)\\b",
         "\\bno (risk|chance) of (cross[- ]contact|cross[- ]contamination|allergens?)\\b",
         "\\bguaranteed (gluten|nut|peanut|dairy|allergen)[- ]free\\b",
-        "\\ballergen[- ]free kitchen\\b",
         "\\bseguro para (cel[ií]acos|al[eé]rgicos)\\b"
       ],
       "message": "A kitchen that handles allergens cannot promise safety. Say what the dish is made without, add the allergen note, and invite guests to tell the server.",
       "source": "FTC Act §5; FDA Food Code 2022, 3-602.12(C) (as adopted by your state)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "DEDICATED-FACILITY-CLAIM",
+      "level": "flag",
+      "title": "Dedicated gluten-free or allergen-free kitchen or fryer",
+      "if_any": [
+        "\\b(dedicated|separate) (gluten[- ]free|allergen[- ]free|nut[- ]free|celiac[- ]safe) (kitchen|fryer|facility|prep area|line|bakery)\\b|\\b(100\\s?% |entirely |completely )?(gluten|allergen|nut|peanut)[- ]free (kitchen|facility|bakery|restaurant)\\b"
+      ],
+      "message": "A dedicated gluten-free (or nut-free) kitchen, fryer or line is a strong claim: confirm it is true today and record it in facts.md. Then the usual 'kitchen also handles wheat' note does not fit and is not added; never add 'so there is no cross-contact' (ALLERGEN-SAFETY-PROMISE).",
+      "source": "21 CFR 101.91 and FDA gluten-free Q&A; FTC Act §5",
       "checked": "2026-11-19"
     },
     {
@@ -244,8 +266,8 @@
       ],
       "unless_any": [
         "\\bsource:",
-        "\\baccording to\\b",
-        "\\b(named|voted|awarded) [^.\\n]{0,40}\\bby [A-Z]"
+        "\\baccording to (the )?(?-i:[A-Z])",
+        "\\b(named|voted|awarded) [^.\\n]{0,40}\\bby (the )?(?-i:[A-Z])"
       ],
       "message": "Name the award, the year and who gave it, or drop the claim. Plain enthusiasm ('our favorite burger') is fine.",
       "source": "FTC Act §5",

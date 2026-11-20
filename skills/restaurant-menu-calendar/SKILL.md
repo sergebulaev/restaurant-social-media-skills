@@ -100,15 +100,22 @@ rest of the two weeks stays a plan table, because the forecast will change.
 4. **Alerts.** `https://api.weather.gov/alerts/active?point={lat},{lon}`
    (`lib.feeds.nws_alerts`). While a Warning is in effect for the
    restaurant, plan no promotion for that day: offer an hours or closure
-   update instead, in plain words, no "storm special".
+   update instead, in plain words, no "storm special". During a Wind
+   Advisory, Air Quality Alert, Heat Advisory or Dense Fog Advisory, no patio
+   post (the autopilot holds it too).
 5. **Plan.** `python3 <bundle>/autopilot/trigger.py --plan --menu <csv>
    --forecast <saved forecast json> --holidays <holidays json> --events
-   <events csv> --start <date> --patio <yes|no>` prints the rows (the
+   <events csv> --start <date> --patio <yes|no> --closed <YYYY-MM-DD>
+   --closed-weekdays <Monday>` prints the rows; closed dates and weekdays
+   (from `hours` in the profile and the owner's holiday closures) get no row (the
    autopilot uses the same rules). By hand, the rules are:
-   - **rainy**: chance of precipitation 50% or more: a soup first, else a
-     `hot`/`comfort` dish;
+   - **rainy**: the daytime chance of precipitation 50% or more: a soup
+     first, else a `hot`/`comfort` dish; quote the daytime chance with the
+     daytime text. If only the night chance is that high, say "tonight"
+     with the night's chance and text (never the day's text with the night's
+     number);
    - **cold**: daytime high 45 F or lower: a `soup`, `hot` or `comfort` dish;
-   - **warm and dry**: high 65 F or more and precipitation 20% or less: a
+   - **warm and dry**: high 65 F or more and a daytime chance of 20% or less: a
      `patio`, `cold` or `grill` dish ("the patio is open" only if
      `patio: yes`);
    - in between: no weather post that day;
@@ -150,6 +157,13 @@ rest of the two weeks stays a plan table, because the forecast will change.
    Any `block` means rewrite; a `flag` is shown to the owner. Numbers: every
    price must appear in the menu CSV, every temperature and percent in the
    forecast; anything else is removed.
+
+   Then the price check, on the same text:
+   `python3 <bundle>/scripts/check_prices.py post.txt --menu <menu csv>`.
+   Each price must be its own dish's menu price, within 60 characters of the
+   dish ("Braised Short Rib, $11" fails when the menu says 28; "Soup's only
+   $9" fails when the soups cost 9.50 and 11). Any PRICE-MATCH line is a FAIL:
+   fix the price or the dish, never round. Show both results.
 8. **Picture.** The owner's own photo of the dish is best (ask; staff or
    guests in it need `consent.md`). Otherwise a typographic card:
    `lib.cards.render({"kind": "post", "text": "Today: <item>, <price>\n<day>: <short forecast>, high <high> F"}, business_name=...)`,

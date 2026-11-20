@@ -62,7 +62,7 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
 |---|---|---|---|---|
 | EVENT-PRICE-ALL-IN | flag | A ticketed dinner, show or seat is advertised at the total price with every mandatory fee | "Wine dinner, $85 per person" when a $17 service fee is added at checkout | "Wine dinner, $102 per person, all-in" |
 | PLUS-FEES | flag | "Plus fees", "plus service charge", "+ tax and gratuity", "fees not included" next to a price | "$85 a seat plus a $17 service fee" | lead with the total; a breakdown may follow in smaller words |
-| CA-MANDATORY-FEE | flag | California: a mandatory restaurant fee is shown, with its purpose, wherever a price is advertised | "Smash Burger, $15" when a mandatory service charge is added to every check | "Smash Burger, $15. A <service_charge as on your menu> is added to every check; it goes to the kitchen and floor staff." |
+| CA-MANDATORY-FEE | flag | California, only when `service_charge` in the profile names a charge (skipped for empty, "none", "no"): the fee is shown, with its purpose, wherever a price is advertised | "Smash Burger, $15" when a mandatory service charge is added to every check | "Smash Burger, $15. A <service_charge as on your menu> is added to every check; it goes to the kitchen and floor staff." |
 
 - **FTC Rule on Unfair or Deceptive Fees, 16 CFR Part 464** (effective
   2025-05-12, 90 FR 2066). It covers live-event tickets and short-term
@@ -87,6 +87,14 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
   any advertisement, menu, or other display that contains the price". Read
   from archived copies of leginfo (the live site refused scripts) and the
   Attorney General's page `oag.ca.gov/hiddenfees` (HTTP 200).
+- **Prices belong to their dish (PRICE-MATCH, `scripts/check_prices.py`).**
+  Not a legal rule but the commonest real mistake: every price in a post must
+  be its own dish's menu price, within 60 characters of the dish name or a
+  word from it. "Chicken and Dumpling Soup, $15", "Braised Short Rib, $11"
+  and "Soup's only $9 today" all fail against a menu where those cost 11, 28
+  and 9.50 or 11. A price that is not on the menu (an event total) passes
+  only from a file with the owner's own words. The autopilot runs it too
+  (`extra_check` in `autopilot/trigger.py`).
 - The writer never computes a total the owner did not give: if the post
   says "$85 plus fees", it asks for the total. Voluntary tips are not
   mandatory fees.
@@ -100,6 +108,17 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
 | ALCOHOL-UNLIMITED | flag | Bottomless or unlimited drinks for a fixed price | "Bottomless mimosas" | confirm your state allows it; in Massachusetts it is banned |
 | ALCOHOL-HEALTH-CLAIM | block | No health, energy, cure or diet claim for an alcoholic drink | "Our Bloody Mary is the hangover cure" | "Our Bloody Mary: house mix, celery salt rim." |
 | ALCOHOL-MINORS | flag | Alcohol not paired with kids, students, cartoons or candy | "Kids eat free, margaritas for the grown-ups" | two posts: the kids' night and the drink |
+
+What counts as a drink: beer, lager, IPA, stout, draft, pints, wine, rosé,
+prosecco, sangria, cocktails, margaritas, mimosas, mojitos, palomas, sake,
+soju, hard seltzer, hard cider, whiskey, bourbon, tequila, mezcal, vodka,
+gin, rum, shots, "by the glass", "reds and whites", happy hour, on tap (and
+the Spanish words). Not a drink: cooking uses (beer-battered, penne alla
+vodka, rum-glazed, bourbon glaze, braised in red wine, rum cake, beer cheese,
+wine sauce), apple cider, and anything marked alcohol-free, zero-proof or
+non-alcoholic, or a mocktail. The autopilot also treats every menu item in a
+Beer, Wine, Cocktails, Spirits or Bar category as alcohol and never
+features it.
 
 Sources and scope, checked 2026-11-19:
 - **TTB advertising rules** (27 CFR part 4 subpart G for wine, part 5
@@ -134,7 +153,7 @@ Sources and scope, checked 2026-11-19:
 | Id | Level | Rule | Fails |
 |---|---|---|---|
 | DRINK-SPECIAL-STATE | flag | A happy hour, 2-for-1, half-price or "$5 drafts" special: check your state's rules before posting | "Happy hour 3 to 6 pm: $5 drafts" |
-| MA-HAPPY-HOUR | block (MA only) | Massachusetts: no advertising of free drinks, drinks cheaper than the rest of the calendar week, unlimited drinks for a fixed price, or drinking games | "$5 margaritas every Tuesday", "Bottomless mimosas Sunday" |
+| MA-HAPPY-HOUR | block (MA only) | Massachusetts: no advertising of free drinks, drinks cheaper than the rest of the calendar week, unlimited drinks for a fixed price, or drinking games | "$5 margaritas every Tuesday", "Margaritas are $7 tonight only", "Half-price bottles of wine", "The drinks are on us", "First round is on the house", "Bottomless mimosas Sunday" |
 
 **Massachusetts, 204 CMR 4.03** (verified from the regulation and the ABCC
 compliance reminder re-issued 2025-10-10): no on-premises licensee may
@@ -162,7 +181,8 @@ drink discounts and advertising before posting one.
 |---|---|---|---|---|
 | DIETARY-CLAIM | flag | Gluten-free, organic, healthy, low-fat, keto, vegan, dairy-free: only for dishes the owner confirmed | "Our grain bowl is gluten-free and healthy" (no one checked) | describe the dish: "farro, roasted beets, greens" |
 | ALLERGEN-NOTE | fix | A free-from or allergen claim carries the owner's allergen note (`allergen_note`) | "Nut-free brownies today" | same, plus "Made in a kitchen that also handles ... Tell your server about any allergy." |
-| ALLERGEN-SAFETY-PROMISE | block | No promise that a dish is safe for people with allergies or celiac disease | "100% gluten-free and safe for celiacs!" | "Made without wheat. Our kitchen handles wheat; tell your server about any allergy." |
+| ALLERGEN-SAFETY-PROMISE | block | No promise that a dish is safe for people with allergies or celiac disease, and no promise about cross-contact | "100% gluten-free and safe for celiacs!", "Our dedicated fryer means zero cross-contamination", "No cross-contact here" | "Made without wheat. Our kitchen handles wheat; tell your server about any allergy." |
+| DEDICATED-FACILITY-CLAIM | flag | "Dedicated gluten-free fryer", "a dedicated gluten-free kitchen": the owner confirms it is true today (and records it in `facts.md`); the "kitchen also handles wheat" note is then not appended, because it would contradict the claim | "We have a dedicated gluten-free fryer" (unconfirmed) | keep it once confirmed; never add "so there is no cross-contact" |
 | SOURCING-CLAIM | flag | Local, farm-to-table, never frozen, house-made, wild-caught: true today? | "Farm-to-table since day one" | name the farm from `facts.md` |
 
 Sources, checked 2026-11-19:
@@ -199,7 +219,7 @@ Sources, checked 2026-11-19:
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| SUPERLATIVE-UNPROVEN | flag | "Award-winning", "#1", "voted best", "best X in town": name who said so and when, or drop it | "Award-winning wings" | "Named one of the city's best wings by <publication>, <year>" (from `facts.md`) |
+| SUPERLATIVE-UNPROVEN | flag | "Award-winning", "#1", "voted best", "best X in town": name who said so and when, or drop it ("according to us" does not count; "according to" needs a named source) | "Award-winning wings" | "Named one of the city's best wings by <publication>, <year>" (from `facts.md`) |
 | GIVEAWAY-RULES | flag | A giveaway links official rules, releases Meta, and does not require tagging or sharing | "Giveaway! Tag 3 friends to enter" | "Giveaway: comment your favorite soup to enter. No purchase necessary. Rules: <link>. Not sponsored by Meta." |
 
 Meta's Pages, Groups and Events Policies (Promotions, read 2026-11-19): the

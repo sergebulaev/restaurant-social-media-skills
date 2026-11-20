@@ -81,6 +81,12 @@ End with: `learned: ...`.
      placeholder ever goes into a draft.
    - `flag`: keep it, show it, the owner decides.
    - Numbers: any number not in the source or memory is removed or sourced.
+   Then, for any post with a price, the price check:
+   `python3 <bundle>/scripts/check_prices.py post.txt --menu <menu csv> [--allow-source <event details file>]`
+   (same folder as check_post.py). Each price must be its own dish's menu
+   price, within 60 characters of the dish name; a price that is not on the
+   menu (an all-in ticket total the owner gave) passes only from an
+   `--allow-source` file holding the owner's words. PRICE-MATCH = FAIL.
    Show the check result every time, PASS included.
 5. **Image.** A data card for a post with a number, list or event
    (`../../references/images.md`; typical here: an event card for a ticketed dinner or a game-day special; a post card with today's special, its price and the forecast line), the owner's photo
