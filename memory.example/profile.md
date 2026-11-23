@@ -23,7 +23,7 @@ One business. Fill what you know; `[confirm]` where unsure.
 - hours: [opening hours, as you print them]
 - menu_file: [path to your menu CSV: item, price, category, description, tags, available]
 - serves_alcohol: [yes or no]
-- alcohol_footer: [line added to every post that mentions alcohol, e.g. 21+ only. Please enjoy responsibly.]
+- alcohol_footer: [line added to every post that mentions alcohol, empty means the default 21+ only. Please enjoy responsibly.]
 - allergen_note: [line added when a post mentions a dietary or allergen claim, e.g. Made in a kitchen that also handles wheat, milk, eggs, soy, peanuts, tree nuts, fish and shellfish. Tell your server about any allergy.]
 - service_charge: [none, or the mandatory charge exactly as on your menu (e.g. 18% service charge on every check)]
 - booking_link: [reservation or ordering link]
