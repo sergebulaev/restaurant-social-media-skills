@@ -15,8 +15,8 @@
         "\\bmayores de 21\\b",
         "\\+\\s?21\\b"
       ],
-      "append": "{alcohol_footer}",
-      "message": "A post that features alcohol carries your 21+ line (alcohol_footer in the profile). No federal rule requires it on a restaurant's organic post: it mirrors Meta's 21+ rule for US alcohol ads and keeps the post clearly aimed at adults. Also set the age restriction on your Facebook Page and Instagram account.",
+      "append": "{alcohol_footer|21+ only. Please enjoy responsibly.}",
+      "message": "A post that features alcohol carries a 21+ line: your alcohol_footer from the profile, or \"21+ only. Please enjoy responsibly.\" when the profile has none (on by default). No federal rule requires it on a restaurant's organic post: it mirrors Meta's 21+ rule for US alcohol ads and keeps the post clearly aimed at adults. Also set the age restriction on your Facebook Page and Instagram account.",
       "source": "Meta Advertising Standards, Alcohol (US ads: 21 or older); Facebook Help 778445532225441 (Page age restrictions); Instagram Help 853772598370828 (minimum age). Bundle default, not a legal requirement for organic posts",
       "checked": "2026-11-19"
     },

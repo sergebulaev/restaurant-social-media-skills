@@ -30,7 +30,7 @@ Contents
 | Level | Meaning | What the writer does |
 |---|---|---|
 | block | the post cannot go out as written | rewrites the passage, says what changed |
-| fix | a required element is missing | adds it from the profile (21+ line, allergen note); if the profile lacks it, asks, never invents |
+| fix | a required element is missing | adds it from the profile (allergen note); if the profile lacks it, asks, never invents. The 21+ line is the exception: with no `alcohol_footer` it uses the default "21+ only. Please enjoy responsibly." |
 | flag | a person must decide | keeps it, shows it, the owner decides |
 
 ## Reviews (FTC and the review sites)
@@ -103,7 +103,7 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| ALCOHOL-21-LINE | fix | A post that features a drink with alcohol carries the owner's 21+ line (`alcohol_footer`) | "The Spiced Pear Old Fashioned is back." | same, plus "21+ only. Please enjoy responsibly." |
+| ALCOHOL-21-LINE | fix | On by default: a post that features a drink with alcohol carries the owner's 21+ line (`alcohol_footer`), or "21+ only. Please enjoy responsibly." when the profile has none | "The Spiced Pear Old Fashioned is back." | same, plus "21+ only. Please enjoy responsibly." |
 | ALCOHOL-EXCESSIVE | block | No urging to drink more or faster, to get drunk, drinking games, "one for the road" | "Bottomless mimosas, drink up!" | "Mimosas with brunch, Saturday and Sunday." |
 | ALCOHOL-UNLIMITED | flag | Bottomless or unlimited drinks for a fixed price | "Bottomless mimosas" | confirm your state allows it; in Massachusetts it is banned |
 | ALCOHOL-HEALTH-CLAIM | block | No health, energy, cure or diet claim for an alcoholic drink | "Our Bloody Mary is the hangover cure" | "Our Bloody Mary: house mix, celery salt rim." |
@@ -141,8 +141,10 @@ Sources and scope, checked 2026-11-19:
   alcohol must restrict to at least 18 (Pages, Groups and Events Policies).
   Instagram professional accounts can set a minimum age (Instagram Help
   853772598370828). The 21+ line on every drink post is the bundle's
-  conservative default, not a legal requirement; remove it only if you
-  decide so in `rules.md` and your state allows it.
+  conservative default, not a legal requirement. It is on by default, even
+  with an empty profile: the checker appends `alcohol_footer` or, when that
+  field is empty, "21+ only. Please enjoy responsibly." There is no profile
+  switch to turn it off; change the wording through `alcohol_footer`.
 - Industry codes (Beer Institute Advertising and Marketing Code, DISCUS Code
   of Responsible Practices) ask for adult audiences and no excessive or
   irresponsible drinking; voluntary, binding on members, not re-checked on

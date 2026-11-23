@@ -111,7 +111,9 @@ End with: `learned: ...`.
   fees; "plus fees", "plus service charge" or "gratuity not included" next to
   a price is flagged. In California a mandatory restaurant fee must be shown
   clearly wherever prices appear.
-- **Alcohol**: drink posts carry the owner's 21+ line; no "drink up",
+- **Alcohol**: drink posts carry the owner's 21+ line (on by default:
+  `alcohol_footer`, or "21+ only. Please enjoy responsibly." when the
+  profile has none); no "drink up",
   "get wasted", "all you can drink"; no health or energy claims for a drink;
   nothing that appeals to minors; bottomless and happy-hour price posts are
   flagged (state rules vary; blocked in Massachusetts).

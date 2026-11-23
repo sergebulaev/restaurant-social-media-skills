@@ -66,9 +66,26 @@ class ReviewsAndAlcohol(unittest.TestCase):
         self.assertIn("21+ only", rep.text)
         self.assertTrue(any("ALCOHOL-21-LINE" in a for a in rep.applied))
 
-    def test_drink_post_without_footer_in_profile_fails(self):
+    def test_drink_post_without_footer_gets_default_line(self):
+        # Decision 2026-11-23: the 21+ line is on by default, even with an empty profile.
         thin = {k: v for k, v in PROFILE.items() if k != "alcohol_footer"}
-        self.assertEqual(compliance.autofix("Kettle Lager on tap.", profile=thin).verdict, "FAIL")
+        for prof in (thin, {}, {**thin, "alcohol_footer": "  "}):
+            rep = compliance.autofix("Kettle Lager on tap.", profile=prof)
+            self.assertEqual(rep.verdict, "PASS", rep.summary())
+            self.assertIn("21+ only. Please enjoy responsibly.", rep.text)
+        before = compliance.check("Kettle Lager on tap.", profile={})
+        self.assertTrue(any(f.rule_id == "ALCOHOL-21-LINE" and f.fixable for f in before.findings))
+
+    def test_custom_footer_wins_over_default(self):
+        prof = {**PROFILE, "alcohol_footer": "Must be 21+ to order. Drink responsibly."}
+        rep = compliance.autofix("Kettle Lager on tap.", profile=prof)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+        self.assertIn("Must be 21+ to order", rep.text)
+        self.assertNotIn("Please enjoy responsibly", rep.text)
+
+    def test_line_already_present_is_not_doubled(self):
+        rep = compliance.autofix("Kettle Lager on tap. 21+ only.", profile={})
+        self.assertEqual(rep.applied, [])
 
     def test_cooking_wine_and_ginger_ale_are_not_drinks(self):
         for t in ("Braised short rib in a red wine sauce.", "Ginger ale and cold brew on the patio."):

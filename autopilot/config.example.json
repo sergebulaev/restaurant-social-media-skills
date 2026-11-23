@@ -2,7 +2,7 @@
   "repo": "restaurant-social-media-skills",
   "language": "en",
   "mode": "llm",
-  "max_drafts_per_day": 1,
+  "max_drafts_per_day": 3,
   "cards": true,
   "menu_file": "menu.csv",
   "closed": [

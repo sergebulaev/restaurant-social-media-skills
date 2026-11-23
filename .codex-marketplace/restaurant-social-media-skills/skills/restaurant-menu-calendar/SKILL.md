@@ -80,7 +80,8 @@ rest of the two weeks stays a plan table, because the forecast will change.
 
 1. **Memory.** Print the path. The profile needs `business_name`, `address`,
    `lat`, `lon`, `state`, and, when the restaurant serves alcohol,
-   `alcohol_footer`; ask for what is missing (an address can be turned into
+   `alcohol_footer` (if it is empty, drink posts get the default
+   "21+ only. Please enjoy responsibly."); ask for what is missing (an address can be turned into
    lat/lon only by the owner or a geocoder they name: do not guess
    coordinates).
 2. **Menu.** Read the CSV with `lib.feeds.menu.parse(...)`, run
@@ -141,10 +142,11 @@ rest of the two weeks stays a plan table, because the forecast will change.
    (`scripts/check_post.py` is in this bundle's root, two folders above this SKILL.md (`${CLAUDE_PLUGIN_ROOT}/scripts/check_post.py` in a plugin install); run it by that absolute path from the working folder).
    A weather special normally passes with nothing to fix. If the post
    mentions a drink with alcohol, expect ALCOHOL-21-LINE to append the
-   profile's line; by hand, end that post with this line, word for word:
+   profile's line (or the default when the profile has none); by hand, end
+   that post with this line, word for word:
 
    ```
-   <alcohol_footer>
+   <alcohol_footer, or: 21+ only. Please enjoy responsibly.>
    ```
 
    and if it makes a free-from claim ("made without nuts", "gluten-free",
