@@ -1,10 +1,10 @@
 {
- "core_commit": "c24a423",
+ "core_commit": "954fdb6",
  "vertical": "restaurant",
  "note": "Written by vertical-skills-core/generator. Shared and generated files are listed with their hashes; do not edit them here.",
  "files": {
   ".agents/plugins/marketplace.json": "1ddf8334256be1f8a5f8c138a125d5d68180d1c02ae143c84ad1d98a80ff5c60",
-  ".claude-plugin/marketplace.json": "d6cb9856a5979ca5a0324a259e55abd89afc99d7ff04c63bc689e7de2384cb7d",
+  ".claude-plugin/marketplace.json": "b297719aa0aa2efe3f9ed5d0e483514b8b33dfe1f271c48f8c3f6886a78b0c83",
   ".claude-plugin/plugin.json": "fd3420efab5bb7b3972caef790f24f7d9f2aa85bb7554d7f7ce8c8c8a91eaa6d",
   ".codex-plugin/plugin.json": "f6a19234a60a6d8d22824a252cd0a1128e409fa8a1ac518f2b0433271da5b511",
   ".codexignore": "ceee04d122e062f1d83815397faedccbda792c44cf2ae84eb60092edbcc7fa2a",
