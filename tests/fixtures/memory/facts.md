@@ -1,7 +1,7 @@
 # Facts
 
 ## F-001
-- text: Kettle & Lark opened in 2019 on a fictional street in Chicago
+- text: Example Kitchen opened in 2019 on a fictional street in Chicago
 - source: owner, interview
 - date: 2026-11-01
 - public: yes

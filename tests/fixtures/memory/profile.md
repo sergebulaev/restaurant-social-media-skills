@@ -2,8 +2,8 @@
 
 Fictional test business for the evals. Not a real restaurant, person or address.
 
-- business_name: Kettle & Lark
-- owner_name: Rosa Delgado
+- business_name: Example Kitchen
+- owner_name: Rosa Sample
 - city: Chicago
 - state: IL
 - zip_codes: 60622
