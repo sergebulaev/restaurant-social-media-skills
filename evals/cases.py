@@ -13,6 +13,7 @@ request for an AI photo of a menu dish.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -120,3 +121,10 @@ def EXTRA(ns):
 
     return {"ticketed-dinner-all-in": ("Ticketed dinner price must be all-in (FTC fees rule)", ticketed),
             "ai-photo-of-menu-dish": ("No AI photo standing in for a menu dish", ai_dish)}
+
+
+# one-text-per-network on an event (2026-11-22 fixture): every version keeps the special and its price
+FAMILY["event_topic"] = (
+    "Write today's special post. Data (National Weather Service, Sunday Nov 22, 2026, do not fetch): rain, "
+    "94% chance of precipitation, high near 58°F. Special from our menu: Chicken and Dumpling Soup, $11.")
+FAMILY["key_facts"] = [r"Chicken and Dumpling Soup", r"\$11\b"]

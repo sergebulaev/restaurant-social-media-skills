@@ -1,14 +1,50 @@
 {
   "rainy_special": {
     "en": "{rain_line_en}\n\nSo today's special is {item}, {price_label}.{description_line}\n\nCome in out of the rain. {business_name}, {address}.",
-    "es": "{rain_line_es}\n\nEl especial de hoy: {item}, {price_label}.{description_line}\n\nTe esperamos. {business_name}, {address}."
+    "es": "{rain_line_es}\n\nEl especial de hoy: {item}, {price_label}.{description_line}\n\nTe esperamos. {business_name}, {address}.",
+    "short": {
+      "en": "{day_name}: rain, {precip}% chance, high near {high}°{unit} (National Weather Service). Today's special: {item}, {price_label}.",
+      "es": "Hoy: lluvia, {precip}% de probabilidad, máxima de {high}°{unit} (Servicio Meteorológico Nacional). El especial de hoy: {item}, {price_label}."
+    },
+    "cta": {
+      "en": "{business_name}, {address}.",
+      "es": "{business_name}, {address}."
+    },
+    "must": [
+      "{item}",
+      "{price_label}"
+    ]
   },
   "cold_special": {
     "en": "{day_name} tops out near {high}°{unit}, says the National Weather Service ({forecast_lc}).\n\nToday's special: {item}, {price_label}.{description_line}\n\nWarm up with us. {business_name}, {address}.",
-    "es": "Hoy la máxima ronda los {high}°{unit}, según el Servicio Meteorológico Nacional ({short_forecast}).\n\nEl especial de hoy: {item}, {price_label}.{description_line}\n\nVen a entrar en calor. {business_name}, {address}."
+    "es": "Hoy la máxima ronda los {high}°{unit}, según el Servicio Meteorológico Nacional ({short_forecast}).\n\nEl especial de hoy: {item}, {price_label}.{description_line}\n\nVen a entrar en calor. {business_name}, {address}.",
+    "short": {
+      "en": "{day_name} tops out near {high}°{unit} (National Weather Service). Today's special: {item}, {price_label}.",
+      "es": "Hoy la máxima ronda los {high}°{unit} (Servicio Meteorológico Nacional). El especial de hoy: {item}, {price_label}."
+    },
+    "cta": {
+      "en": "{business_name}, {address}.",
+      "es": "{business_name}, {address}."
+    },
+    "must": [
+      "{item}",
+      "{price_label}"
+    ]
   },
   "warm_special": {
     "en": "{day_name} looks {forecast_lc} with a high near {high}°{unit}, per the National Weather Service.{patio_line}\n\nToday's pick: {item}, {price_label}.{description_line}\n\nSee you at {business_name}, {address}.",
-    "es": "Hoy: {short_forecast}, máxima de {high}°{unit}, según el Servicio Meteorológico Nacional.\n\nLa recomendación de hoy: {item}, {price_label}.{description_line}\n\nTe esperamos en {business_name}, {address}."
+    "es": "Hoy: {short_forecast}, máxima de {high}°{unit}, según el Servicio Meteorológico Nacional.\n\nLa recomendación de hoy: {item}, {price_label}.{description_line}\n\nTe esperamos en {business_name}, {address}.",
+    "short": {
+      "en": "{day_name}: {forecast_lc}, high near {high}°{unit} (National Weather Service). Today's pick: {item}, {price_label}.",
+      "es": "Hoy: {short_forecast}, máxima de {high}°{unit} (Servicio Meteorológico Nacional). La recomendación de hoy: {item}, {price_label}."
+    },
+    "cta": {
+      "en": "{business_name}, {address}.",
+      "es": "{business_name}, {address}."
+    },
+    "must": [
+      "{item}",
+      "{price_label}"
+    ]
   }
 }
