@@ -14,6 +14,7 @@ Contents
 - Guests and reviews
 - Practical posts
 - Short video and carousel formats
+- Month by month
 
 ## Today's plate (menu and weather)
 
@@ -162,3 +163,54 @@ Library or audio you own [MUSIC-TRENDING-AUDIO].
 110. Weather Reel: the window, the rain, the soup on the pass (Menu Calendar day).
 111. The chef reads a real guest note aloud (with the guest's consent).
 112. Carousel: "how we make <dish>" in five steps.
+
+## Month by month (113-160)
+
+113. January: New Year's Day hours and brunch, posted Dec 30 and again that morning.
+114. January: the Dry January list, every alcohol-free drink at its menu price, no health claims [DIETARY-CLAIM].
+115. January: the soup for the coldest week of the year, made in house that morning.
+116. January: winter restaurant week, if your city runs one: the fixed price exactly as published.
+117. February: a Valentine's takeout dinner for two, for guests who would rather stay in [EVENT-PRICE-ALL-IN].
+118. February: Mardi Gras on Fat Tuesday: the one dish you cook for it, at its menu price.
+119. February: the big game takeout pre-order: order-by time and the pickup window, no league logos.
+120. February: Black History Month: a cook's or supplier's story, in their own words and with consent.
+121. March: daylight saving starts, the first dinner with light outside: a patio teaser.
+122. March: St. Patrick's Day, the food first; any drink with the 21+ line [ALCOHOL-21-LINE].
+123. March: Easter brunch bookings open mid-month, set menu at the all-in price [EVENT-PRICE-ALL-IN].
+124. March: the last of the winter menu: which braise stays and which one goes.
+125. April: the spring menu change, one new dish a day with your own photo.
+126. April: the patio furniture comes out: the cleanup before the first warm day.
+127. April: Earth Day only if it is real: the compost pickup or the supplier you changed [SOURCING-CLAIM].
+128. April: the first ramps or asparagus, from the supplier named in `facts.md` [SOURCING-CLAIM].
+129. May: Cinco de Mayo, the food first; drinks with the 21+ line and no sombrero clichés.
+130. May: a Mother's Day takeout brunch box for families who celebrate at home.
+131. May: Memorial Day weekend: hours, the grill dishes, the patio if the weather holds.
+132. May: thank the team after the busiest brunch of the year (faces only with consent).
+133. June: Father's Day grill plate at its menu price, with the booking link.
+134. June: Juneteenth hours; a community post only if you take part in something real.
+135. June: the first strawberries or peas on the menu, from your supplier list [SOURCING-CLAIM].
+136. June: summer hours start: later patio service, posted plainly.
+137. July: Independence Day hours, three days ahead and the morning of the observed holiday.
+138. July: cookout takeout for the Fourth: sides by the quart, prices from the menu.
+139. July: heat week: the cold dishes, and no promotion during an Excessive Heat Warning.
+140. July: the week you close for the team's summer break, posted well ahead.
+141. August: tomatoes and corn on the menu, one dish each, your own photos.
+142. August: the last weeks of the summer menu: what leaves when the season turns.
+143. August: peaches in the dessert, with the farm named from `facts.md` [SOURCING-CLAIM].
+144. August: the summer hires who stayed: introduce the new cooks (with consent).
+145. September: Labor Day hours, posted two days before and again that morning.
+146. September: football season opener: the game-day dish at its menu price, no league logos.
+147. September: the fall menu change: squash, apples and braises, one post per dish.
+148. September: apple season: the cider-glazed dish and where the apples came from [SOURCING-CLAIM].
+149. October: Halloween kids' night, costumes with parental consent, no drinks in the post [ALCOHOL-MINORS].
+150. October: the first soup of the cold season and the day it goes on the board.
+151. October: the pumpkin dessert comes back: the date, your own photo, the menu price.
+152. October: a soup calendar for the month, one soup a week, prices from the menu.
+153. November: daylight saving ends, dark by dinner: the dining room in warm evening light.
+154. November: Veterans Day thank-you; a veterans' discount only if you say exactly what and when.
+155. November: Small Business Saturday after Thanksgiving: thank the shops on your block.
+156. November: the Thanksgiving long weekend: takeout for leftover fatigue, gift cards for the holidays.
+157. December: the winter solstice, the longest night: the braise that cooks all day.
+158. December: last-minute gift cards: the cutoff for buying online before Christmas.
+159. December: Christmas Eve and Christmas Day hours, and why the team gets the day off.
+160. December: the year in review: the dishes guests ordered most, your POS numbers only.

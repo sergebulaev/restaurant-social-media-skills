@@ -63,7 +63,7 @@ This bundle writes your restaurant's own organic posts: weather-matched specials
 
 ### What should restaurant owners, chefs and restaurant managers post on social media?
 
-Posts that start from data your clients care about: two weeks of specials from the menu and the forecast, today's weather special, a back-tomorrow post for an 86'd item. Add today's plate (menu and weather), behind the line, events and dates, neighborhood. The skill has 112 post ideas and a calendar for the year.
+Posts that start from data your clients care about: two weeks of specials from the menu and the forecast, today's weather special, a back-tomorrow post for an 86'd item. Add today's plate (menu and weather), behind the line, events and dates, neighborhood. The skill has 160 post ideas and a calendar for the year.
 
 ### What rules apply to restaurant owner social media posts?
 
@@ -161,16 +161,16 @@ ideas, lessons, consent. Plain markdown. Keep it private.
 
 **Dates and data in December:** Holiday parties and private events: booking posts in the first week. A ticketed party leads with the all-in price (EVENT-PRICE-ALL-IN).; Gift cards: the week before Christmas.; Dec 24 and 25: Christmas Eve and Christmas Day (public holiday Fri Dec 25, 2026): hours, closure, staff day off post.; Dec 31: New Year's Eve dinner or party: all-in ticket price, 21+ line on any drink mention, no "drink up".; Year-in-review: the dishes guests ordered most (your POS numbers only)..
 
-- The seasonal swap: what left the menu and what replaced it.
 - The vegetarian dish people order without noticing it is vegetarian.
 - Takeout version of a dish: how it travels, how to reheat it.
-- Dessert of the week, own photo, menu price.
-- Prep list on the whiteboard, photographed before service.
-- The walk-in on delivery day.
-- The most-used pan in the kitchen.
-- Pie and side pre-orders for the holidays: order-by date.
+- How a dish changed from first test to the menu.
+- Holiday hours, two days ahead and the morning of (calendar.md).
 - Private room for holiday parties: what is included.
 - "If you liked dinner, an honest review on Google helps a small kitchen." (no reward)
+- December: the winter solstice, the longest night: the braise that cooks all day.
+- December: last-minute gift cards: the cutoff for buying online before Christmas.
+- December: Christmas Eve and Christmas Day hours, and why the team gets the day off.
+- December: the year in review: the dishes guests ordered most, your POS numbers only.
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->
