@@ -122,6 +122,16 @@ codex plugin add restaurant-social-media-skills@restaurant-social-media-skills
 npx skills add sergebulaev/restaurant-social-media-skills
 ```
 
+## Where it runs
+
+| Where | Status | Notes |
+|---|---|---|
+| Claude Code | verified | `claude plugin validate` passes; the behaviour evals run here (Claude Code 2.1, a fake Publora, 7 cases × 2 runs on 2026-12-04: 13 of 14; the Menu Calendar then got the rule to show its check line every time, and the failed case passed 3 of 3) |
+| Any agent through `npx skills add` (Codex, Cursor, OpenClaw and others) | not yet checked | installs as one skill that routes to the three; behaviour tested only in Claude Code |
+| Claude Desktop and claude.ai | limited | the same plugin, not yet tested end to end. Reading the National Weather Service forecast needs network access from the session; if it is blocked, paste the forecast and the skill works from it |
+| Codex CLI as a plugin | not yet checked | behaviour tested only in Claude Code |
+| Autopilot on GitHub Actions | limited | tested offline with saved feed data and a dry run; your copy's first run is the live test (run it once with `dry_run: true`) |
+
 ## What it needs
 
 | You have | What works |

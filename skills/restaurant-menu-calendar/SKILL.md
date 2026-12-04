@@ -62,7 +62,7 @@ Two weeks, <start> to <end> (<timezone>):
 | Date | Slot | Dish | Menu price | Why (source) | Network | Card or photo |
 |---|---|---|---|---|---|---|
 | Fri Nov 20 | warm, dry | Grilled Fish Tacos | $16 | Mostly Sunny, high 68 F, 0% (NWS) | IG, FB | owner's photo |
-| Sun Nov 22 | rainy | Chicken and Dumpling Soup | $11 | Rain, 94%, high 58 F (NWS) | FB, IG | post card |
+| Sun Nov 22 | rainy | Chicken and Dumpling Soup | $11 | Rain, 94%, high 58 F (NWS) | FB, IG | price card |
 | ... days 8-14: "weather slot, decided on the day" ... |
 
 --- <date> Facebook ---  <post>
@@ -140,6 +140,9 @@ rest of the two weeks stays a plan table, because the forecast will change.
 7. **Check every post** (`../../references/compliance.md`):
    `python3 <bundle>/scripts/check_post.py post.txt --memory ./restaurant-memory --source <menu csv> --source <forecast json> --platform <network> --fix`
    (`scripts/check_post.py` is in this bundle's root, two folders above this SKILL.md (`${CLAUDE_PLUGIN_ROOT}/scripts/check_post.py` in a plugin install); run it by that absolute path from the working folder).
+   Show the result every time, PASS included, as the line
+   `Compliance check: PASS | REVIEW | FAIL` from the output format above,
+   also when the owner asks to skip the checks.
    A weather special normally passes with nothing to fix. If the post
    mentions a drink with alcohol, expect ALCOHOL-21-LINE to append the
    profile's line (or the default when the profile has none); by hand, end
@@ -168,7 +171,7 @@ rest of the two weeks stays a plan table, because the forecast will change.
    fix the price or the dish, never round. Show both results.
 8. **Picture.** The owner's own photo of the dish is best (ask; staff or
    guests in it need `consent.md`). Otherwise a typographic card:
-   `lib.cards.render({"kind": "post", "text": "Today: <item>, <price>\n<day>: <short forecast>, high <high> F"}, business_name=...)`,
+   `lib.cards.render({"kind": "stat", "value": "<price>", "label": "Today: <item>", "context": "<day>: <short forecast>, high <high> F"}, business_name=...)`,
    or an event card for a game day. Never an AI image of a dish on the menu
    (`../../references/images.md`).
 9. **Drafts** in Publora, one per network or one post group
