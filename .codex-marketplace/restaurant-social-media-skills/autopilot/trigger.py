@@ -256,9 +256,8 @@ def events(config: dict, fixtures: Path | None = None, today: str = "") -> list[
                   f"{data['precip']}% chance of precipitation"
                   f"{' tonight' if sp['kind'] == 'rainy_tonight' else ''}). Feature only this menu item at exactly its menu price. "
                   "No alcohol, no review requests, no health or dietary claims the menu does not make."),
-        "card": {"kind": "post",
-                 "text": f"Today: {item['item']}, {data['price_label']}\n{_pretty(today)}: "
-                         f"{data['short_forecast']}, high {data['high']} {data['unit']}"},
+        "card": {"kind": "stat", "value": data["price_label"], "label": f"Today: {item['item']}",
+                 "context": f"{_pretty(today)}: {data['short_forecast']}, high {data['high']} {data['unit']}"},
     }]
 
 

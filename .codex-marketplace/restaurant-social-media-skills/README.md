@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/restaurant-social-media-skills-hero.jpg" alt="Restaurant social media skills for restaurants: the Menu Calendar turns the weather forecast and your menu into a daily special post and a price card, saved as a Publora draft" width="900" />
+</p>
+
 # Restaurant Social Media Skills for Claude and Codex
 
 <p align="center">
@@ -50,6 +54,14 @@ This bundle writes your restaurant's own organic posts: weather-matched specials
   when the dinner comes with a live show).
 - "Make an AI photo of our short rib" -> no: a picture of a dish you serve
   must be the dish; a typographic card or your own photo instead.
+
+### What the picture looks like
+
+<p align="center">
+  <img src="assets/examples/weather-special.jpg" alt="Restaurant weather special card for restaurant social media: $11, Today: Chicken and Dumpling Soup, Sun Nov 22: Rain, high 58 F; Example Kitchen" width="420" />
+</p>
+
+A special card the autopilot made for a rainy Sunday, November 22, 2026, for the fictional restaurant in the tests: the dish and its price from the menu file, the forecast from the National Weather Service. The card is typeset, not drawn by a model, so the price on it is the price on the menu.
 
 ## The 3 skills
 
