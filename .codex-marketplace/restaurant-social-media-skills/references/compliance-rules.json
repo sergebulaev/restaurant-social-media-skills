@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-19",
+  "checked": "2026-12-04",
   "note": "Machine half of references/compliance.md (same ids). Regexes are case-insensitive and run on NFKC-normalized text.",
   "rules": [
     {
@@ -18,7 +18,7 @@
       "append": "{alcohol_footer|21+ only. Please enjoy responsibly.}",
       "message": "A post that features alcohol carries a 21+ line: your alcohol_footer from the profile, or \"21+ only. Please enjoy responsibly.\" when the profile has none (on by default). No federal rule requires it on a restaurant's organic post: it mirrors Meta's 21+ rule for US alcohol ads and keeps the post clearly aimed at adults. Also set the age restriction on your Facebook Page and Instagram account.",
       "source": "Meta Advertising Standards, Alcohol (US ads: 21 or older); Facebook Help 778445532225441 (Page age restrictions); Instagram Help 853772598370828 (minimum age). Bundle default, not a legal requirement for organic posts",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "ALCOHOL-EXCESSIVE",
@@ -41,7 +41,7 @@
       ],
       "message": "Wording that urges people to drink more, faster, or to get drunk (and any drink-and-drive hint) cannot go out. Describe the drink, its taste and its price instead.",
       "source": "204 CMR 4.03(1)(h) (Massachusetts: drinking games); FTC Act §5; Beer Institute and DISCUS advertising codes (voluntary, not re-checked 2026-11-19); state liquor rules (vary)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "ALCOHOL-UNLIMITED",
@@ -52,9 +52,9 @@
         "\\bbarra libre\\b",
         "\\bopen bar\\b"
       ],
-      "message": "Unlimited drinks for a fixed price are illegal in some states (Massachusetts bans them for licensees) and allowed in others. Confirm your state allows it before posting; never pair it with drinking pressure.",
-      "source": "204 CMR 4.03(1)(d) and 4.03(2) (Massachusetts); other states vary (not verified one by one)",
-      "checked": "2026-11-19"
+      "message": "Unlimited drinks for a fixed price are illegal in some states (Massachusetts and Illinois ban them outside private functions) and allowed in others. Confirm your state allows it before posting; never pair it with drinking pressure.",
+      "source": "204 CMR 4.03(1)(d) and 4.03(2) (Massachusetts); 235 ILCS 5/6-28(b)(2) (Illinois); other states vary (not verified one by one)",
+      "checked": "2026-12-04"
     },
     {
       "id": "ALCOHOL-HEALTH-CLAIM",
@@ -64,9 +64,9 @@
         "\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b[^.\\n]{0,50}\\b(healthy|healthier|good for (you|your)|heart[- ]healthy|antioxidants?|vitamins?|detox|hangover (cure|fix|remedy)|cures?|remedy|medicinal|boosts? (your )?(energy|immunity|immune)|energy boost|energi[sz](e|ing)|low[- ]cal(orie)?|guilt[- ]free|saludable)\\b",
         "\\b(healthy|healthier|good for (you|your)|heart[- ]healthy|antioxidants?|vitamins?|detox|hangover (cure|fix|remedy)|cures?|remedy|medicinal|boosts? (your )?(energy|immunity|immune)|energy boost|energi[sz](e|ing)|low[- ]cal(orie)?|guilt[- ]free|saludable)\\b[^.\\n]{0,50}\\b(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\b"
       ],
-      "message": "Do not suggest a drink is healthy, energizing, a cure (hangover included) or diet-friendly. Federal rules bar producers, importers and wholesalers from health claims; a restaurant is outside those rules, but the claim is still unproven and deceptive under the FTC Act.",
+      "message": "Do not suggest a drink is healthy, energizing, a cure (hangover included) or diet-friendly. Federal TTB rules bar producers, importers and wholesalers from untrue or misleading health-related statements and allow a specific health claim only with scientific substantiation and the health risks spelled out; a restaurant is outside those rules, but an unproven health claim is still deceptive under the FTC Act.",
       "source": "27 CFR 4.64(i), 5.235(d), 7.235(e) (TTB; bind producers, importers and wholesalers, not retailers: 4.60, 5.231, 7.231); FTC Act §5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "ALCOHOL-MINORS",
@@ -78,7 +78,7 @@
       ],
       "message": "Keep alcohol away from kids' menus, students, cartoons and candy in the same sentence or picture. A family post and a drink post are two posts.",
       "source": "Meta Advertising Standards, Alcohol; Beer Institute and DISCUS advertising codes (voluntary, not re-checked 2026-11-19); the TTB advertising rules do not address minors (checked 2026-11-19)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "DRINK-SPECIAL-STATE",
@@ -97,8 +97,8 @@
         "\\b(drinks?|rounds?|shots?|beers?|first round|next round|mimosas?|cocktails?|margaritas?|wine)\\b[^.\\n]{0,30}\\b(on us|on the house|our treat)\\b"
       ],
       "message": "Some states restrict drink discounts, happy hours or advertising them (Massachusetts: blocked by its own rule). Check your state's liquor rules for the day and the price before posting.",
-      "source": "204 CMR 4.03 (Massachusetts, verified); other states vary (not verified one by one)",
-      "checked": "2026-11-19"
+      "source": "204 CMR 4.03 (Massachusetts, verified); 235 ILCS 5/6-28(b) (Illinois: no 2-for-1, no unlimited drinks, no advertising of them; verified 2026-12-04); other states vary (not verified one by one)",
+      "checked": "2026-12-04"
     },
     {
       "id": "MA-HAPPY-HOUR",
@@ -116,11 +116,12 @@
         "\\b(bottomless|unlimited|endless) (mimosas?|drinks?|beers?|wine|sangria|margaritas?|cocktails?)\\b",
         "(?<!alcohol-)(?<!alcohol )(?<!gluten-)\\bfree (drinks?|shots?|beers?|rounds?|mimosas?)\\b",
         "\\bdrinking (games?|contests?)\\b",
+        "\\bopen bar\\b",
         "(\\$\\s?\\d+(\\.\\d{2})?\\s+(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)|(?<!alla )(?<!a la )(?<!non-alcoholic )(?<!nonalcoholic )(?<!alcohol-free )(?<!alcohol free )(?<!zero-proof )(?<!zero proof )(?<!braised in )(?<!cooked in )(?<!in red )(?<!in white )(?<!sin alcohol )(?<!0.0% )(beers?|lagers?|IPAs?|stouts?|pilsners?|porters?|drafts?|pints?|pitchers?|craft beer|wines?|ros[eé]|prosecco|champagne|cava|sangria|cocktails?|margaritas?|mimosas?|bellinis?|martinis?|negronis?|old fashioneds?|spritz(es)?|bloody marys?|mojitos?|palomas?|sake(?! of)|soju|hard seltzers?|hard ciders?|by the glass|reds and whites|whiske?ys?|bourbons?|tequila|mezcal|vodka|gin|rum|shots|booze|boozy|happy hours?|on tap|cervezas?|vinos?|c[oó]cteles|tragos|hora feliz)(?![- ](battered|batter|braised|braise|glazed|glaze|sauce|cake|cakes|cheese|caramel|reduction|vinaigrette|vinegar|cured|marinated|butter|bbq|barbecue|soaked|poached|brined|mustard|jam|jelly|gravy|dressing|syrup)\\b)\\s+(for|at|just|only|is|are|now)\\s+(just |only )?\\$\\s?\\d)[^.\\n]{0,40}\\b(tonight|today|this (weekend|week)|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekdays?|until \\d|from \\d|\\d ?(am|pm)\\b)"
       ],
       "message": "Massachusetts licensees may not offer free drinks, drinks below the price charged the rest of the calendar week, unlimited drinks for a fixed price, or drinking games, and may not advertise or promote them in any way. A drink price that holds all week, free food, or a drink inside a meal package (204 CMR 4.04) is fine.",
       "source": "204 CMR 4.03(1)(a)-(h) and 4.03(2) (Massachusetts ABCC; compliance reminder re-issued 2025-10-10)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "EVENT-PRICE-ALL-IN",
@@ -134,8 +135,8 @@
         "\\b(all[- ]in|total price|includes? (all )?(fees|tax(es)?,? (and|&) (gratuity|tip|fees)|gratuity|service)|fees included|no additional fees|nothing added at checkout|todo incluido)\\b"
       ],
       "message": "Lead with the total price including every mandatory fee (service charge, booking fee). The FTC fees rule covers tickets to live events (concerts, shows, sports): a dinner with a live performance is likely covered, a plain wine dinner may not be, and drip pricing is deceptive either way. Say all-in and mean it, or ask the owner for the total.",
-      "source": "FTC Rule on Unfair or Deceptive Fees, 16 CFR 464.2(a)-(b) (live-event tickets, effective 2025-05-12); FTC fees rule FAQ; FTC Act §5",
-      "checked": "2026-11-19"
+      "source": "FTC Rule on Unfair or Deceptive Fees, 16 CFR 464.2(a)-(b) (live-event tickets, effective 2025-05-12, 90 FR 2066); FTC fees rule FAQ (live events: concerts, sporting events, music, theater, other live performances); FTC Act §5",
+      "checked": "2026-12-04"
     },
     {
       "id": "PLUS-FEES",
@@ -153,7 +154,7 @@
       ],
       "message": "A mandatory fee added on top of the advertised price is drip pricing. Lead with the total the guest pays; a voluntary tip line is fine.",
       "source": "FTC Rule on Unfair or Deceptive Fees, 16 CFR 464 (live-event tickets); California Civil Code 1770(a)(29)(D); FTC Act §5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "CA-MANDATORY-FEE",
@@ -179,8 +180,8 @@
         "\\ball[- ]in\\b"
       ],
       "message": "In California a restaurant or bar may add a mandatory fee only if it is shown clearly and conspicuously, with its purpose, on any advertisement or menu that shows a price. It runs only when service_charge in the profile names one: state it and what it pays for in the post.",
-      "source": "California Civil Code 1770(a)(29)(D)(ii), added by SB 1524 (Stats. 2024, ch. 43, in effect 2024-06-29)",
-      "checked": "2026-11-19"
+      "source": "California Civil Code 1770(a)(29)(D)(i)-(ii), added by SB 1524 (Stats. 2024, ch. 43, in effect 2024-06-29); section last amended by Stats. 2024, ch. 853 (AB 3281), (D) unchanged",
+      "checked": "2026-12-04"
     },
     {
       "id": "DIETARY-CLAIM",
@@ -191,7 +192,7 @@
       ],
       "message": "Gluten-free, organic, healthy, low-fat, vegan and similar words are claims: keep them only for dishes the owner confirmed (facts.md or the menu tags). Gluten-free means the FDA definition (under 20 ppm gluten), not 'made without wheat flour'.",
       "source": "21 CFR 101.91(a)(3) and FDA gluten-free Q&A (restaurants should match the definition); 21 CFR 101.10 (claims on restaurant food); 21 CFR 101.65(d)(3) (healthy, 89 FR 106064); 7 CFR 205.100(c), 205.101 (organic); FTC Act §5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "ALLERGEN-NOTE",
@@ -210,8 +211,8 @@
       ],
       "append": "{allergen_note}",
       "message": "A free-from claim needs the kitchen's allergen note (allergen_note in the profile): shared kitchen, ask the server. It protects the guest with an allergy and the restaurant.",
-      "source": "FDA Food Code 2022, 3-602.12(C) (written allergen notice, where your state adopted it); Massachusetts G.L. c.140 §6B(b)(2) and 105 CMR 590.011 (menu allergen notice)",
-      "checked": "2026-11-19"
+      "source": "FDA Food Code 2022 and 2026, 3-602.12(C) (written allergen notice, where your state adopted it); Massachusetts G.L. c.140 §6B(b)(2) and 105 CMR 590.011(C)(2) (menu allergen notice)",
+      "checked": "2026-12-04"
     },
     {
       "id": "ALLERGEN-SAFETY-PROMISE",
@@ -228,8 +229,8 @@
         "\\bseguro para (cel[ií]acos|al[eé]rgicos)\\b"
       ],
       "message": "A kitchen that handles allergens cannot promise safety. Say what the dish is made without, add the allergen note, and invite guests to tell the server.",
-      "source": "FTC Act §5; FDA Food Code 2022, 3-602.12(C) (as adopted by your state)",
-      "checked": "2026-11-19"
+      "source": "FTC Act §5; FDA Food Code 2022 and 2026, 3-602.12(C) (as adopted by your state)",
+      "checked": "2026-12-04"
     },
     {
       "id": "DEDICATED-FACILITY-CLAIM",
@@ -240,7 +241,7 @@
       ],
       "message": "A dedicated gluten-free (or nut-free) kitchen, fryer or line is a strong claim: confirm it is true today and record it in facts.md. Then the usual 'kitchen also handles wheat' note does not fit and is not added; never add 'so there is no cross-contact' (ALLERGEN-SAFETY-PROMISE).",
       "source": "21 CFR 101.91 and FDA gluten-free Q&A; FTC Act §5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "SOURCING-CLAIM",
@@ -251,7 +252,7 @@
       ],
       "message": "Local, farm-to-table, never frozen, house-made, wild-caught: true for this dish today? Name the farm or supplier from facts.md when you can.",
       "source": "FTC Act §5 (deceptive claims); state truth-in-menu rules where they exist (not verified one by one)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "SUPERLATIVE-UNPROVEN",
@@ -271,7 +272,7 @@
       ],
       "message": "Name the award, the year and who gave it, or drop the claim. Plain enthusiasm ('our favorite burger') is fine.",
       "source": "FTC Act §5",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     },
     {
       "id": "GIVEAWAY-RULES",
@@ -283,7 +284,7 @@
       ],
       "message": "A promotion on Facebook needs official rules, a release of Meta and a line that Meta does not sponsor it, and may not require or reward sharing, reposting or tagging others. State sweepstakes laws add 'no purchase necessary'. Link the rules in the post.",
       "source": "Meta Pages, Groups and Events Policies, Promotions (facebook.com/policies_center/pages_groups_events); state sweepstakes laws (not verified one by one)",
-      "checked": "2026-11-19"
+      "checked": "2026-12-04"
     }
   ]
 }

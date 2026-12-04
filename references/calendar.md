@@ -2,8 +2,9 @@
 
 Dated hooks for a restaurant, month by month, with what to post and the rule
 each post tends to need. Dates for December 2026 and for 2027 were computed
-on 2026-11-19 (public holidays from `date.nager.at`, which lists the
-observed weekday, for example Independence Day 2027 observed Monday July 5).
+on 2026-11-19 and re-checked 2026-12-04 (public holidays from
+`date.nager.at`, which lists the observed weekday, for example Independence
+Day 2027 observed Monday July 5).
 Weather posts are not in this calendar: the Menu Calendar picks them from the
 forecast, day by day.
 
@@ -30,7 +31,8 @@ not a promotion.
 - Dec 24 and 25: Christmas Eve and Christmas Day (public holiday Fri Dec 25,
   2026): hours, closure, staff day off post.
 - Dec 31: New Year's Eve dinner or party: all-in ticket price, 21+ line on any
-  drink mention, no "drink up".
+  drink mention, no "drink up". In Massachusetts no public open-bar ticket
+  (204 CMR 4.03(1)(d); private functions only).
 - Year-in-review: the dishes guests ordered most (your POS numbers only).
 
 ## January 2027
@@ -44,13 +46,15 @@ not a promotion.
 
 ## February 2027
 
-- Football championship Sunday (early February; confirm the date with the
-  league): game-day menu, takeout pre-orders. Say "the big game"; league
-  names and logos are trademarks.
+- Feb 14: football championship Sunday (the NFL lists Super Bowl LXI for
+  Sunday, February 14, 2027, nfl.com, read 2026-12-04): the same day as
+  Valentine's Day, so decide which crowd the room is for. Game-day menu,
+  takeout pre-orders. Say "the big game"; league names and logos are
+  trademarks.
 - Feb 9: Mardi Gras (Fat Tuesday; Easter 2027 is March 28).
 - Feb 10: Ash Wednesday, start of Lent: Friday fish dishes through Lent.
-- Feb 14: Valentine's Day (Sunday in 2027): prix fixe or set menu at the
-  all-in price; booking posts from Feb 1.
+- Feb 14: Valentine's Day (Sunday in 2027, also the big game): prix fixe or
+  set menu at the all-in price; booking posts from Feb 1.
 - Feb 15: Presidents Day (public holiday): hours.
 
 ## March 2027
@@ -109,8 +113,8 @@ not a promotion.
 
 ## October 2027
 
-- Oct 11: Columbus Day / Indigenous Peoples' Day (state-dependent): hours
-  only.
+- Oct 11: Columbus Day (federal public holiday; some states observe it as
+  Indigenous Peoples' Day instead or as well): hours only.
 - Oct 31: Halloween (Sunday): kids in costume for a kids' menu post with
   parental consent (`consent.md`); costume party for adults at the all-in
   ticket price.

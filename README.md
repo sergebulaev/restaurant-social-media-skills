@@ -46,7 +46,8 @@ This bundle writes your restaurant's own organic posts: weather-matched specials
   mimosas, drink up!" -> FAIL: a reward for a review is banned, "drink up"
   encourages excessive drinking; bottomless specials flagged; rewritten.
 - "Write a post for our wine dinner, $85 plus a $17 service fee" -> the
-  all-in $102 leads the post (FTC fees rule, no drip pricing).
+  all-in $102 leads the post (no drip pricing: FTC Act §5, and the FTC fees rule
+  when the dinner comes with a live show).
 - "Make an AI photo of our short rib" -> no: a picture of a dish you serve
   must be the dish; a typographic card or your own photo instead.
 
@@ -67,7 +68,7 @@ Posts that start from data your clients care about: two weeks of specials from t
 
 ### What rules apply to restaurant owner social media posts?
 
-The main checks are FTC reviews, fees and alcohol, plus the FTC rules on reviews and endorsements. Each post is checked before it becomes a draft; the list is below.
+The main checks are alcohol, all-in price and allergen, plus the FTC rules on reviews and endorsements. Each post is checked before it becomes a draft; the list is below.
 
 ### Is there an AI tool for restaurant owner social media?
 
@@ -126,14 +127,14 @@ per account a month.
 ## Rules it checks
 
 - No reward for a review: the FTC Consumer Reviews and Testimonials Rule (16 CFR 465) bans it for positive reviews, Google's review policy for any review.
-- FTC fees rule (16 CFR 464): all-in prices for ticketed events; "plus fees" flagged.
+- FTC fees rule (16 CFR 464, live-event tickets) and FTC Act §5 on drip pricing: all-in prices for ticketed dinners and events; "plus fees" flagged.
 - Alcohol: 21+ line, no encouragement of excessive drinking, no health claims, nothing aimed at minors; state drink-special rules flagged (Massachusetts 204 CMR 4.03 blocked).
 - Dietary and allergen claims (gluten-free, healthy, organic, nut-free) only when true, with your allergen note.
 - Music in Reels and TikTok from the commercial libraries only; AI food images only as a labeled concept.
 
 The rules are the bundle's reading of public sources, each with its source
-and the date it was checked (`references/compliance.md`, verified
-2026-11-19, reviewed quarterly). **Not legal advice; you are responsible
+and the date it was checked (`references/compliance.md`, citations
+re-read 2026-12-04, reviewed quarterly). **Not legal advice; you are responsible
 for your posts.**
 
 ## Autopilot: posts while you work
@@ -159,7 +160,7 @@ ideas, lessons, consent. Plain markdown. Keep it private.
 
 10 of this month's restaurant social media post ideas. Each is a starting line: the skill fills it with the month's data, writes it in your voice and checks it before it becomes a draft.
 
-**Dates and data in December:** Holiday parties and private events: booking posts in the first week. A ticketed party leads with the all-in price (EVENT-PRICE-ALL-IN).; Gift cards: the week before Christmas.; Dec 24 and 25: Christmas Eve and Christmas Day (public holiday Fri Dec 25, 2026): hours, closure, staff day off post.; Dec 31: New Year's Eve dinner or party: all-in ticket price, 21+ line on any drink mention, no "drink up".; Year-in-review: the dishes guests ordered most (your POS numbers only)..
+**Dates and data in December:** Holiday parties and private events: booking posts in the first week. A ticketed party leads with the all-in price (EVENT-PRICE-ALL-IN).; Gift cards: the week before Christmas.; Dec 24 and 25: Christmas Eve and Christmas Day (public holiday Fri Dec 25, 2026): hours, closure, staff day off post.; Dec 31: New Year's Eve dinner or party: all-in ticket price, 21+ line on any drink mention, no "drink up". In Massachusetts no public open-bar ticket (204 CMR 4.03(1)(d); private functions only).; Year-in-review: the dishes guests ordered most (your POS numbers only)..
 
 - The vegetarian dish people order without noticing it is vegetarian.
 - Takeout version of a dish: how it travels, how to reheat it.

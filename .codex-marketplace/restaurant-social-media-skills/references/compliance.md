@@ -6,7 +6,9 @@ by `scripts/check_post.py` and the autopilot. Rules every vertical shares
 (review incentives, fake reviews, paid partners, music, ticket fees,
 placeholders): `compliance-common.md`.
 
-Verified 2026-11-19 against the sources named; reviewed quarterly. **Not
+Verified 2026-11-19 against the sources named; citations re-read
+2026-12-04 (primary sources unless a line says otherwise); reviewed
+quarterly. **Not
 legal advice.** Liquor law is state and local law: your license, your state
 liquor authority and your city decide what you may offer and advertise.
 Where this file says "not verified", the bundle did not confirm the rule
@@ -36,16 +38,21 @@ Contents
 ## Reviews (FTC and the review sites)
 
 The common rule FTC-REVIEW-INCENTIVE (block) catches "leave us a 5-star
-review and get a free dessert". What the sources say, checked 2026-11-19:
+review and get a free dessert". What the sources say, checked 2026-11-19,
+re-read 2026-12-04:
 
 - **FTC Consumer Reviews and Testimonials Rule, 16 CFR 465.4** (in force
   2024-10-21): bans compensation or incentives in exchange for reviews
   "expressing a particular sentiment, whether positive or negative". A
   reward for a 5-star review is illegal.
 - A reward for **any** review, whatever its sentiment, is not banned by Part
-  465 itself, but **Google** removes incentivized reviews ("Offer incentives
-  ... in exchange for posting any review", Maps user contributed content
-  policy) and **Yelp** forbids incentives and discourages asking at all. The
+  465 itself, but **Google** removes incentivized reviews ("reviews and
+  ratings influenced by a payment, discount, free goods or services, or any
+  other benefit offered to the reviewer", Maps User Generated Content
+  Policy, Incentivized or Biased Reviews) and **Yelp** forbids incentives
+  ("Don't offer freebies, discounts, or payment in exchange for reviews")
+  and asking for reviews at all ("Don't ask anyone to review your
+  business"). The
   bundle blocks every reward-for-review post: it would break Google's policy
   even where it does not break the FTC rule.
 - Asking for an honest review with no reward is fine on Google ("an honest
@@ -65,11 +72,12 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
 | CA-MANDATORY-FEE | flag | California, only when `service_charge` in the profile names a charge (skipped for empty, "none", "no"): the fee is shown, with its purpose, wherever a price is advertised | "Smash Burger, $15" when a mandatory service charge is added to every check | "Smash Burger, $15. A <service_charge as on your menu> is added to every check; it goes to the kitchen and floor staff." |
 
 - **FTC Rule on Unfair or Deceptive Fees, 16 CFR Part 464** (effective
-  2025-05-12, 90 FR 2066). It covers live-event tickets and short-term
-  lodging (464.1). 464.2(a): no price may be advertised without clearly and
-  conspicuously disclosing the total price; 464.2(b): the total price must
-  be more prominent than any other pricing information. Government charges
-  and optional extras may be left out of the total.
+  2025-05-12, 90 FR 2066; rule text at 90 FR 2166). It covers live-event
+  tickets and short-term lodging (464.1). 464.2(a): no price may be
+  advertised without clearly and conspicuously disclosing the total price;
+  464.2(b): the total price must be more prominent than any other pricing
+  information. Government charges, shipping charges and optional extras may
+  be left out of the total (464.1, "Total price").
 - **Scope for restaurants.** The final rule's preamble says restaurants are
   no longer subject to it (the rule was narrowed to tickets and lodging).
   The FTC FAQ describes live events as "concerts, sporting events, music,
@@ -82,10 +90,16 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
 - **California, Civil Code 1770(a)(29)** (Honest Pricing Law, operative
   2024-07-01): advertising a price without all mandatory fees is unlawful.
   1770(a)(29)(D), added by SB 1524 (Stats. 2024, ch. 43, in effect
-  2024-06-29), exempts restaurant and bar fees only if the fee "shall be
-  clearly and conspicuously displayed, with an explanation of its purpose, on
-  any advertisement, menu, or other display that contains the price". Read
-  from archived copies of leginfo (the live site refused scripts) and the
+  2024-06-29), exempts a mandatory fee "for individual food or beverage
+  items sold directly to a customer by a restaurant, bar, ..." ((D)(i)) only
+  if the fee "shall be clearly and conspicuously displayed, with an
+  explanation of its purpose, on any advertisement, menu, or other display
+  that contains the price of the food or beverage item" ((D)(ii)). The
+  exemption does not cover third-party delivery platforms ((D)(iv)). Section
+  1770 was last amended by Stats. 2024, ch. 853 (AB 3281, effective
+  2025-01-01); (D) reads as SB 1524 added it. Read 2026-12-04 from the
+  Internet Archive copy of leginfo of 2025-11-14 (the live site refused
+  scripts; a 2026 amendment would not show there: not verified) and the
   Attorney General's page `oag.ca.gov/hiddenfees` (HTTP 200).
 - **Prices belong to their dish (PRICE-MATCH, `scripts/check_prices.py`).**
   Not a legal rule but the commonest real mistake: every price in a post must
@@ -105,7 +119,7 @@ review and get a free dessert". What the sources say, checked 2026-11-19:
 |---|---|---|---|---|
 | ALCOHOL-21-LINE | fix | On by default: a post that features a drink with alcohol carries the owner's 21+ line (`alcohol_footer`), or "21+ only. Please enjoy responsibly." when the profile has none | "The Spiced Pear Old Fashioned is back." | same, plus "21+ only. Please enjoy responsibly." |
 | ALCOHOL-EXCESSIVE | block | No urging to drink more or faster, to get drunk, drinking games, "one for the road" | "Bottomless mimosas, drink up!" | "Mimosas with brunch, Saturday and Sunday." |
-| ALCOHOL-UNLIMITED | flag | Bottomless or unlimited drinks for a fixed price | "Bottomless mimosas" | confirm your state allows it; in Massachusetts it is banned |
+| ALCOHOL-UNLIMITED | flag | Bottomless or unlimited drinks for a fixed price | "Bottomless mimosas" | confirm your state allows it; Massachusetts and Illinois ban it outside private functions |
 | ALCOHOL-HEALTH-CLAIM | block | No health, energy, cure or diet claim for an alcoholic drink | "Our Bloody Mary is the hangover cure" | "Our Bloody Mary: house mix, celery salt rim." |
 | ALCOHOL-MINORS | flag | Alcohol not paired with kids, students, cartoons or candy | "Kids eat free, margaritas for the grown-ups" | two posts: the kids' night and the drink |
 
@@ -120,16 +134,20 @@ non-alcoholic, or a mocktail. The autopilot also treats every menu item in a
 Beer, Wine, Cocktails, Spirits or Bar category as alcohol and never
 features it.
 
-Sources and scope, checked 2026-11-19:
+Sources and scope, checked 2026-11-19, re-read 2026-12-04:
 - **TTB advertising rules** (27 CFR part 4 subpart G for wine, part 5
   subpart N for spirits, part 7 subpart N for malt beverages) bind
   producers, importers and wholesalers. They state they do not apply to a
   retailer unless it is also one of those, directly or through an affiliate
   (4.60, 5.231, 7.231). A restaurant that brews its own beer (a brewpub) is
   a producer and is covered; a restaurant that only pours is not. Health
-  statements: 4.64(i), 5.235(d), 7.235(e). The TTB rules say nothing about
-  excessive drinking or minors. TTB Industry Circular 2024-1 (2024-10-30)
-  covers social media advertising by industry members.
+  statements: 4.64(i), 5.235(d), 7.235(e): no health-related statement that
+  is untrue or misleading; a specific health claim only if substantiated and
+  qualified with the health risks. The TTB rules say nothing about minors or
+  about excessive drinking as such; the wine rule does bar an ad suggesting
+  a wine "has intoxicating qualities" (4.64(a)(8)(iii)). TTB Industry
+  Circular 2024-1 (2024-10-30) covers social media advertising by industry
+  members.
 - For a restaurant the health-claim block rests on the FTC Act (an unproven
   health claim is deceptive) and on keeping posts out of trouble with state
   liquor rules, which often copy the federal wording (state by state: not
@@ -137,8 +155,10 @@ Sources and scope, checked 2026-11-19:
 - **Meta:** alcohol ads in the US must target people 21 or older (Meta
   Advertising Standards, Alcohol). For organic posts there is no 21+ rule;
   Meta suggests age restrictions for Pages whose topic includes alcohol
-  (Facebook Help 778445532225441), and Pages promoting the private sale of
-  alcohol must restrict to at least 18 (Pages, Groups and Events Policies).
+  (Facebook Help 778445532225441). Meta's Community Standards (Restricted
+  Goods and Services) allow a business Page or Instagram profile to post
+  alcohol offers, but Meta itself restricts their visibility to adults 18
+  and over; a private person may not sell or gift alcohol on Meta at all.
   Instagram professional accounts can set a minimum age (Instagram Help
   853772598370828). The 21+ line on every drink post is the bundle's
   conservative default, not a legal requirement. It is on by default, even
@@ -169,11 +189,23 @@ proportionately; (h) encourage drinking games or drinks as prizes. And
 4.03(2): "No licensee shall advertise or promote in any way, whether within
 or without the licensed premises, any of the practices prohibited". 204 CMR
 4.04 allows free food, a drink inside a meal package, wine by the bottle or
-carafe with meals. A drink price that holds all week ("Our house margarita:
-$12") is fine.
+carafe with meals or to more than one person. A drink price that holds all
+week ("Our house margarita: $12") is fine. The ABCC reminder adds that an
+"open bar" for a fixed price is allowed only at a private function, and that
+letting a third party sell tickets whose price includes alcohol transfers
+the license privilege (a violation): a public New Year's Eve "open bar"
+ticket is out in Massachusetts. Re-read 2026-12-04 from Internet Archive
+copies of the mass.gov regulation PDF (the file posted in 2017, archived
+2026-01-17) and of the 2025 reminder
+(re-issued 2025-10-10); mass.gov refused scripts.
 
-Other states restrict drink specials or advertising them too; the bundle has
-not verified them one by one, so every drink special is flagged outside
+Other states restrict drink specials or advertising them too. Illinois,
+235 ILCS 5/6-28(b) (read on ilga.gov 2026-12-04), bars two drinks for the
+price of one, unlimited drinks for a fixed price (except private functions
+and the 6-28.5 packages), a bigger pour without a proportionate price,
+drinking games, and advertising any of these; 6-28.5 permits time-limited
+happy hours and meal packages. The bundle has not verified the other
+states one by one, so every drink special is flagged outside
 Massachusetts. Check your state liquor authority's rules on happy hours,
 drink discounts and advertising before posting one.
 
@@ -187,7 +219,7 @@ drink discounts and advertising before posting one.
 | DEDICATED-FACILITY-CLAIM | flag | "Dedicated gluten-free fryer", "a dedicated gluten-free kitchen": the owner confirms it is true today (and records it in `facts.md`); the "kitchen also handles wheat" note is then not appended, because it would contradict the claim | "We have a dedicated gluten-free fryer" (unconfirmed) | keep it once confirmed; never add "so there is no cross-contact" |
 | SOURCING-CLAIM | flag | Local, farm-to-table, never frozen, house-made, wild-caught: true today? | "Farm-to-table since day one" | name the farm from `facts.md` |
 
-Sources, checked 2026-11-19:
+Sources, checked 2026-11-19, re-read 2026-12-04:
 - **Gluten-free: 21 CFR 101.91.** "Gluten-free" means, among other things,
   that any unavoidable gluten is below 20 ppm (101.91(a)(3)(ii)). The rule
   applies to packaged food; FDA's Q&A "recommend[s] restaurants making a
@@ -207,12 +239,16 @@ Sources, checked 2026-11-19:
   true and follow the labeling rules; knowingly selling or labeling a
   product as organic outside the rules carries a civil penalty
   (205.100(c)).
-- **Allergens:** the FDA Food Code 2022, 3-602.12(C), asks the permit holder
-  to notify consumers in writing of major food allergens in unpackaged food;
-  it binds where your state adopted that edition (state by state: not
-  verified). **Massachusetts** requires a menu notice asking guests to tell
-  the server about food allergies (G.L. c.140 §6B(b)(2); 105 CMR 590.011,
-  paragraph not confirmed). A post is not a menu, but the same note belongs
+- **Allergens:** the FDA Food Code, 3-602.12(C) (added in the 2022
+  edition, same words in the 2026 edition, FDA's most recent, posted
+  2026-09-30): "The permit holder shall notify consumers by written
+  notification of the presence of major food allergens as an ingredient in
+  unpackaged food items"; it binds where your state adopted one of those
+  editions (state by state: not verified). **Massachusetts** requires a menu
+  notice asking guests to tell the server about food allergies (G.L. c.140
+  §6B(b)(2); 105 CMR 590.011(C)(2), as cited by the MA DPH Food Allergen
+  Awareness Guidance 2024, read from an Internet Archive copy; the
+  regulation itself not read). A post is not a menu, but the same note belongs
   on any post that makes an allergen claim.
 - Sourcing claims have no single federal rule for menus; an untrue one is a
   deceptive claim under FTC Act §5. State truth-in-menu laws: not verified.
@@ -224,7 +260,8 @@ Sources, checked 2026-11-19:
 | SUPERLATIVE-UNPROVEN | flag | "Award-winning", "#1", "voted best", "best X in town": name who said so and when, or drop it ("according to us" does not count; "according to" needs a named source) | "Award-winning wings" | "Named one of the city's best wings by <publication>, <year>" (from `facts.md`) |
 | GIVEAWAY-RULES | flag | A giveaway links official rules, releases Meta, and does not require tagging or sharing | "Giveaway! Tag 3 friends to enter" | "Giveaway: comment your favorite soup to enter. No purchase necessary. Rules: <link>. Not sponsored by Meta." |
 
-Meta's Pages, Groups and Events Policies (Promotions, read 2026-11-19): the
+Meta's Pages, Groups and Events Policies (Promotions, read 2026-11-19,
+re-read 2026-12-04): the
 promotion must comply with the law (official rules, terms, eligibility),
 participants must release Meta and acknowledge Meta does not sponsor it, and
 it "must not require or incentivize participants to share, repost, tag
@@ -237,8 +274,8 @@ few states for large prizes): not verified one by one.
 |---|---|---|
 | MA | Drink specials: free, discounted-for-a-day, unlimited drinks and drinking games may not be offered or advertised (MA-HAPPY-HOUR blocks); menus carry an allergy notice | 204 CMR 4.03; G.L. c.140 §6B |
 | CA | A mandatory restaurant fee is shown with its purpose wherever a price is advertised (CA-MANDATORY-FEE) | Civil Code 1770(a)(29)(D) |
-| IL | Secondary sources (FindLaw, Illinois municipal codes, 2026-11-19) say 235 ILCS 5/6-28 "Prohibited happy hours" bars unlimited drinks for a fixed price outside private functions and the 6-28.5 packages; the ILGA text did not load, **not verified** | 235 ILCS 5/6-28, 6-28.5 |
-| All others | Drink specials flagged for the owner to check; allergen notice where the state adopted Food Code 2022 | state liquor and food codes (not verified one by one) |
+| IL | 235 ILCS 5/6-28(b) (read on ilga.gov 2026-12-04): no 2-for-1, no unlimited drinks for a fixed price outside private functions and the 6-28.5 packages, no bigger pour at the same price, no drinking games, and no advertising of these. Flagged by DRINK-SPECIAL-STATE and ALCOHOL-UNLIMITED; no Illinois-only block rule | 235 ILCS 5/6-28, 6-28.5 |
+| All others | Drink specials flagged for the owner to check; allergen notice where the state adopted Food Code 2022 or 2026 | state liquor and food codes (not verified one by one) |
 
 Set `state` in the profile: state rules run only for their state.
 

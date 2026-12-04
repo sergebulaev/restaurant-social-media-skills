@@ -2,7 +2,8 @@
 
 Where posts come from, how often, in what format, and what to do when a
 source refuses a script. Checked 2026-11-19 from a US server (HTTP status in
-each entry).
+each entry); re-checked 2026-12-04: NWS points and alerts 200, nager.at 2026
+and 2027 200, Ticketmaster 401 without a key, as below.
 
 Contents
 - Your menu CSV (the one source nobody else has)

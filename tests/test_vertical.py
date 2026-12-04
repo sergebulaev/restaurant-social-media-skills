@@ -108,7 +108,8 @@ class ReviewsAndAlcohol(unittest.TestCase):
         self.assertIn("DRINK-SPECIAL-STATE", ids(compliance.check(text, profile=PROFILE)))
         self.assertNotIn("MA-HAPPY-HOUR", ids(compliance.check(text, profile=PROFILE)))
         ma = {**PROFILE, "state": "MA"}
-        for t in (text, "$5 margaritas every Tuesday", "Bottomless mimosas on Sunday"):
+        for t in (text, "$5 margaritas every Tuesday", "Bottomless mimosas on Sunday",
+                  "New Year's Eve: dinner and open bar, $95 a ticket"):
             rep = compliance.autofix(t, profile=ma)
             self.assertIn("MA-HAPPY-HOUR", ids(rep), t)
             self.assertEqual(rep.verdict, "FAIL", t)
