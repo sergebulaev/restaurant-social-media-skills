@@ -178,22 +178,22 @@ profile (city, ZIPs, state, location for the forecast, whether you serve alcohol
 ideas, lessons, consent. Plain markdown. Keep it private.
 
 <!-- post-ideas:start (maintained upstream, regenerated from the bundle data) -->
-## Post ideas for December 2026
+## Post ideas for January 2027
 
 10 of this month's restaurant social media post ideas. Each is a starting line: the skill fills it with the month's data, writes it in your voice and checks it before it becomes a draft.
 
-**Dates and data in December:** Holiday parties and private events: booking posts in the first week. A ticketed party leads with the all-in price (EVENT-PRICE-ALL-IN).; Gift cards: the week before Christmas.; Dec 24 and 25: Christmas Eve and Christmas Day (public holiday Fri Dec 25, 2026): hours, closure, staff day off post.; Dec 31: New Year's Eve dinner or party: all-in ticket price, 21+ line on any drink mention, no "drink up". In Massachusetts no public open-bar ticket (204 CMR 4.03(1)(d); private functions only).; Year-in-review: the dishes guests ordered most (your POS numbers only)..
+**Dates and data in January:** Jan 1: New Year's Day (public holiday): hours; brunch if you open.; Soup and comfort season: the Menu Calendar will find the cold days.; Jan 18: Martin Luther King, Jr. Day (public holiday): hours; a community post only if you take part in something real.; "Dry January" alcohol-free drinks: no health claims for them either (DIETARY-CLAIM wording), no knock at people who drink..
 
-- The vegetarian dish people order without noticing it is vegetarian.
-- Takeout version of a dish: how it travels, how to reheat it.
-- How a dish changed from first test to the menu.
-- Holiday hours, two days ahead and the morning of (calendar.md).
-- Private room for holiday parties: what is included.
-- "If you liked dinner, an honest review on Google helps a small kitchen." (no reward)
-- December: the winter solstice, the longest night: the braise that cooks all day.
-- December: last-minute gift cards: the cutoff for buying online before Christmas.
-- December: Christmas Eve and Christmas Day hours, and why the team gets the day off.
-- December: the year in review: the dishes guests ordered most, your POS numbers only.
+- Two ways to eat it: how regulars order the same dish differently.
+- The kids' menu, one plate at a time (never in a post with drinks) [ALCOHOL-MINORS].
+- Pairing without alcohol: the dish and the house soda or tea.
+- New on the menu: why the chef added it, in the chef's words.
+- Plating one dish in slow motion.
+- Staff picks: each cook's favorite thing on the menu.
+- January: New Year's Day hours and brunch, posted Dec 30 and again that morning.
+- January: the Dry January list, every alcohol-free drink at its menu price, no health claims [DIETARY-CLAIM].
+- January: the soup for the coldest week of the year, made in house that morning.
+- January: winter restaurant week, if your city runs one: the fixed price exactly as published.
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->
